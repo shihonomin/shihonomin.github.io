@@ -9,17 +9,16 @@ export const site = {
 };
 
 // img: [파일 이름, 원본 가로, 원본 세로]
-export const projects = [
+const base = [
   {
     slug: 'tappytoon',
-    featured: true,
+    date: '2019.01',
     title: '태피툰 브랜드 리뉴얼',
     field: 'BI · 캐릭터',
     years: '2018–2019',
     org: '콘텐츠퍼스트 (정규직)',
     position: '디자인 매니저',
     summary: '텍스트로만 전하던 프로모션 소식을, 어디에 놓여도 같은 형태로 쓰이는 워드마크와 캐릭터로 바꿨습니다.',
-    cover: ['tappytoon-character', 760, 825, 'center top'],
     problem:
       '세일 등 프로모션 소식은 텍스트로만 전해졌습니다. 기존 로고(분홍색, 두 줄로 쌓은 둥근 글자)를 바꿔 브랜드를 더 친근하게 만들고, 전 세계 팬이 한국 웹툰·소설을 쉽게 찾게 해야 했습니다.',
     role: [
@@ -45,14 +44,13 @@ export const projects = [
   },
   {
     slug: 'boonstyle-healthclub',
-    featured: true,
+    date: '2018.05',
     title: 'BOON STYLE · Health Club 브랜딩',
     field: 'BI · 브랜드 적용',
     years: '',
     org: '프리랜서 클라이언트 작업',
     position: '로고와 브랜드 적용물 디자인',
     summary: '여성 의류 편집숍과 샐러드 브랜드에, 로고부터 매장까지 이어지는 인상을 새로 정했습니다.',
-    cover: ['boonstyle', 1410, 1210],
     problem:
       'BOON STYLE은 여성 의류 편집숍의 브랜드 정체성을 새로 정해야 했습니다. Health Club은 건강한 식습관을 생활 커뮤니티로 넓히려는 브랜드에, 뻔하지 않은 샐러드 브랜드 인상이 필요했습니다.',
     role: ['프리랜서 클라이언트 작업(소속 없음). 로고와 브랜드 적용물을 디자인했습니다.'],
@@ -72,14 +70,13 @@ export const projects = [
   },
   {
     slug: 'ecopro-report',
-    featured: true,
+    date: '2026.06',
     title: '2차전지 핵심소재 기업 지속가능경영보고서',
     field: '편집 · 디자인 PM',
     years: '2025–2026',
     org: '얼스 (프로젝트 계약)',
     position: '디자인 PM',
     summary: '해마다 이어 쓸 수 있는 표지 콘셉트와, 긴 보고서를 쉽게 읽게 하는 편집 기준을 세웠습니다.',
-    cover: ['ecopro', 1515, 1315],
     problem:
       '새 표지가 필요했습니다. 다만 고객사는 표지 콘셉트가 해마다 바뀌지 않고 오래 쓸 수 있기를 원했습니다. ESG 데이터와 밸류체인, 로드맵도 한 권에서 쉽게 읽혀야 했습니다.',
     role: [
@@ -100,14 +97,13 @@ export const projects = [
   },
   {
     slug: 'noom',
-    featured: true,
+    date: '2017.12',
     title: '눔코치 웹사이트와 광고',
     field: 'UI/UX · 광고',
     years: '2015–2018',
     org: '눔코리아 브랜드마케팅팀',
     position: '디자인 파트장 (과장)',
     summary: '미국에서 온 헬스케어 코칭 서비스를, 한국 사용자가 처음 보고도 가입까지 이어지게 했습니다.',
-    cover: ['noom', 1800, 1273],
     problem:
       '미국에서 온 모바일 1:1 헬스케어 코칭 서비스를 한국 사용자에게 알리고, 처음 본 사람이 가입까지 이어지게 해야 했습니다.',
     role: [
@@ -130,40 +126,14 @@ export const projects = [
     ],
   },
   {
-    slug: 'samsung',
-    title: '삼성전자 상세페이지',
-    field: '비주얼 디렉팅',
-    years: '2012–2020',
-    org: '아이소바코리아·디파이 / 프리랜서 / 플래닛다츠',
-    position: 'PL · 비주얼 디렉션',
-    summary: '복잡한 제품 기능과 서비스 보장 내용을 온라인 매장에서 한눈에 이해하게 했습니다.',
-    cover: ['samsung-ue850', 1800, 1273],
-    problem:
-      '스마트폰, 태블릿, 냉장고, 모니터의 복잡한 기능과 서비스 보장 내용을 온라인 매장에서 소비자가 한눈에 이해하게 해야 했습니다.',
-    role: [
-      '2012~2013, 아이소바코리아(계약직)·디파이(정규직) PL: 플래그십 제품 상세페이지 비주얼 콘셉트 제안과 디자인 리딩, 외부 스튜디오 섭외와 제품 촬영 디렉팅, 이미지 합성·보정 검수',
-      '2015, 단기 프로젝트(프리랜서): UHD 모니터 UE850 글로벌향 상세페이지 기획과 비주얼 디렉션',
-      '2020, 플래닛다츠(디지털즈 상주): 삼성케어플러스 상세페이지 기획·비주얼 디렉션',
-      '직접 한 일: 초기 제안서 작성, 초기 스케치와 시안 제작. 이후 최종 비주얼까지 방향을 이끌었습니다.',
-    ],
-    process: '제안서와 콘셉트 스케치로 방향을 먼저 맞춘 뒤 최종 키 비주얼까지 이어 갔습니다.',
-    result: '삼성 온라인 매장 상세페이지로 게시됐습니다.',
-    shots: [
-      { img: ['samsung-sketch', 1365, 1365], why: '화면 위에 겹친 이미지로 디스플레이 선명도를 숫자 대신 눈으로 보여 주고, 냉장고 단면 그래픽으로 보이지 않는 냉각 구조를 한 장으로 설명했습니다.' },
-      { img: ['samsung-ue850', 1800, 1273], why: '흰 배경과 같은 글자 위계로 여러 제품 페이지가 한 브랜드로 보이게 했습니다.' },
-      { img: ['samsung-careplus', 1800, 1273], why: '케어플러스 비교표와 아이콘으로 보장 등급과 가입 단계를 글보다 빨리 비교하게 했습니다.' },
-    ],
-    reasons: [],
-  },
-  {
     slug: 'shinhan-secret',
+    date: '2012.07',
     title: "신한카드 '신한시크릿'",
     field: '웹 운영 · 상세페이지',
     years: '2012',
     org: '맥시멈커뮤니케이션 (정규직)',
     position: '디자인 팀장',
     summary: '회원 전용 쇼핑몰의 상품 페이지와 이벤트를 정해진 일정 안에 꾸준히 냈습니다.',
-    cover: ['shinhan', 1800, 1273],
     problem: '신한카드 회원 전용 쇼핑몰에서 상품 페이지와 이벤트를 정해진 일정 안에 꾸준히 내야 했습니다.',
     role: ['사이트 운영, 상품 촬영부터 상세페이지·이벤트 배너까지 총괄했습니다.'],
     process:
@@ -176,13 +146,13 @@ export const projects = [
   },
   {
     slug: 'sns',
+    date: '2014.08',
     title: 'SNS 광고 — 필립스, 한화63시티 등',
     field: '광고 그래픽',
     years: '2014',
     org: '아이피지덱스트라코리아 (정규직)',
     position: '디자인 매니저',
     summary: '빠르게 넘기는 피드에서 브랜드마다 다른 목적을 한 장으로 전했습니다.',
-    cover: ['sns', 1500, 1125],
     problem: '빠르게 넘기는 SNS 피드에서 브랜드마다 다른 마케팅 목적을 한 장으로 전해야 했습니다.',
     role: ['LG전자, 한화63시티, 포스코, 필립스 SNS 광고 그래픽, LG전자 기업블로그 콘텐츠 디자인, 바이럴 영상 기획을 맡았습니다.'],
     process: '이벤트 배너, 해시태그 캠페인, 단계별 레시피 카드처럼 목적에 맞춰 형식을 나눴습니다.',
@@ -193,32 +163,14 @@ export const projects = [
     reasons: [],
   },
   {
-    slug: 'classic',
-    title: '클래식 공연 포스터·앨범',
-    field: '편집 · 포스터',
-    years: '2011–2026',
-    org: '프리랜서',
-    position: '포스터·앨범 패키지 디자인',
-    summary: '클래식 공연과 앨범의 서정적인 분위기를 한 장의 포스터와 패키지로 전했습니다.',
-    cover: ['classic', 1540, 1290],
-    problem: '클래식 공연과 앨범의 서정적인 분위기를 한 장의 포스터와 패키지로 전해야 했습니다.',
-    role: ['클래식 연주자 공연 포스터와 앨범 패키지를 디자인했습니다. 당시 작업 대부분은 유실됐고, 남은 이미지만 싣습니다.'],
-    process: '',
-    result: '',
-    shots: [
-      { img: ['classic', 1540, 1290], why: '정돈된 타이포그래피로 연주자 이름과 공연 정보가 분위기 이미지에 묻히지 않게 했습니다.' },
-    ],
-    reasons: [],
-  },
-  {
     slug: 'gs-eps',
+    date: '2013.07',
     title: 'GS EPS 웹사이트와 홍보영상',
     field: '웹 · 영상 디렉팅',
     years: '2012–2013',
     org: '아이소바코리아 (계약직)',
     position: 'PL',
     summary: '발전 회사의 사업을 웹사이트와 영상에서 같은 모습으로 보여 줬습니다.',
-    cover: ['gseps', 965, 1315],
     problem: '발전 회사의 발전소와 에너지 사업을 새 웹사이트와 영상에서 같은 모습으로 보여 줘야 했습니다.',
     role: ['웹사이트 디자인에 참여하고, 메인 홍보영상 제작을 리드했습니다(스토리보드·콘티, 촬영 디렉팅, 외부 스튜디오 모션그래픽 디렉션, 최종 검수).'],
     process: '웹과 영상에 같은 색·서체·이미지 기준을 썼습니다.',
@@ -230,12 +182,119 @@ export const projects = [
   },
 ];
 
-export const others = {
-  img: ['others', 1890, 1375],
-  items: [
-    'MY Noodle(이태원 퓨전 식당) 타이포그래피 로고',
-    'Cafe 05:59(동교동) 로고와 윈도 디스플레이: 통유리를 고객 후기 게시판으로 써 지나가는 사람을 매장으로 끌었습니다.',
-    '바이올리니스트·피아니스트 명함: 남다른 명함을 원해 플라스틱 소재에 악기 심볼을 넣었습니다.',
-    "'오종철의 TOK' 쇼(삼성 d'light 행사): 스크린 이미지, 배너, 인쇄물 등 홍보 디자인",
-  ],
+
+// 삼성전자 상세페이지: 기간별로 3개로 나눴습니다 (글은 기존 묶음 페이지에서 그대로 가져옴)
+const samsungProblem =
+  '스마트폰, 태블릿, 냉장고, 모니터의 복잡한 기능과 서비스 보장 내용을 온라인 매장에서 소비자가 한눈에 이해하게 해야 했습니다.';
+const samsungOwn = '직접 한 일: 초기 제안서 작성, 초기 스케치와 시안 제작. 이후 최종 비주얼까지 방향을 이끌었습니다.';
+const samsungBase = {
+  field: '비주얼 디렉팅',
+  summary: '복잡한 제품 기능과 서비스 보장 내용을 온라인 매장에서 한눈에 이해하게 했습니다.',
+  problem: samsungProblem,
+  process: '제안서와 콘셉트 스케치로 방향을 먼저 맞춘 뒤 최종 키 비주얼까지 이어 갔습니다.',
+  result: '삼성 온라인 매장 상세페이지로 게시됐습니다.',
+  reasons: [],
 };
+const samsung = [
+  {
+    ...samsungBase,
+    slug: 'samsung-flagship',
+    date: '2013.07',
+    title: '삼성전자 플래그십 상세페이지',
+    years: '2012–2013',
+    org: '아이소바코리아(계약직) · 디파이(정규직)',
+    position: 'PL',
+    role: [
+      '플래그십 제품 상세페이지 비주얼 콘셉트 제안과 디자인 리딩, 외부 스튜디오 섭외와 제품 촬영 디렉팅, 이미지 합성·보정 검수',
+      samsungOwn,
+    ],
+    shots: [{ img: ['samsung-sketch', 1365, 1365], why: '화면 위에 겹친 이미지로 디스플레이 선명도를 숫자 대신 눈으로 보여 주고, 냉장고 단면 그래픽으로 보이지 않는 냉각 구조를 한 장으로 설명했습니다.' }],
+  },
+  {
+    ...samsungBase,
+    slug: 'samsung-ue850',
+    date: '2015.05',
+    title: '삼성 UE850 모니터 상세페이지',
+    years: '2015',
+    org: '단기 프로젝트 (프리랜서)',
+    position: '기획 · 비주얼 디렉션',
+    role: ['UHD 모니터 UE850 글로벌향 상세페이지 기획과 비주얼 디렉션', samsungOwn],
+    shots: [{ img: ['samsung-ue850', 1800, 1273], why: '흰 배경과 같은 글자 위계로 여러 제품 페이지가 한 브랜드로 보이게 했습니다.' }],
+  },
+  {
+    ...samsungBase,
+    slug: 'samsung-careplus',
+    date: '2020.09',
+    title: '삼성케어플러스 상세페이지',
+    years: '2020',
+    org: '플래닛다츠 (디지털즈 상주)',
+    position: '기획 · 비주얼 디렉션',
+    role: ['삼성케어플러스 상세페이지 기획·비주얼 디렉션', samsungOwn],
+    shots: [{ img: ['samsung-careplus', 1800, 1273], why: '케어플러스 비교표와 아이콘으로 보장 등급과 가입 단계를 글보다 빨리 비교하게 했습니다.' }],
+  },
+];
+
+// 클래식 공연 포스터·앨범: 작업 하나당 페이지 하나. 글은 기존 묶음 페이지의 공통 글을 씁니다.
+// 원본이 없는 작업은 기존 묶음 이미지(classic)를 그대로 씁니다. 나중에 img만 바꾸면 됩니다.
+const classicBase = {
+  field: '편집 · 포스터',
+  org: '프리랜서',
+  position: '포스터·앨범 패키지 디자인',
+  summary: '클래식 공연과 앨범의 서정적인 분위기를 한 장의 포스터와 패키지로 전했습니다.',
+  problem: '클래식 공연과 앨범의 서정적인 분위기를 한 장의 포스터와 패키지로 전해야 했습니다.',
+  role: ['클래식 연주자 공연 포스터와 앨범 패키지를 디자인했습니다.'],
+  process: '',
+  result: '',
+  reasons: [],
+};
+const classicWhy = '정돈된 타이포그래피로 연주자 이름과 공연 정보가 분위기 이미지에 묻히지 않게 했습니다.';
+const lost = ['classic', 1540, 1290];
+const classic = [
+  ['jiyoung-imagination', '2026.11', '박지영 독주회 Imagination', ['imagination', 1000, 1414]],
+  ['rosemarie-les-voyageurs', '2026.05', 'Ensemble de Rosemarie – Les Voyageurs', ['voyageurs', 1600, 2262]],
+  ['rosemarie-wild-forest', '2025.06', 'Ensemble de Rosemarie – Wild Forest meets the deep Blue Sea', ['wildforest', 1252, 1781]],
+  ['rosemarie-sur-la-musique', '2024.06', 'Ensemble de Rosemarie – Sur la Musique', ['surlamusique', 1246, 1740]],
+  ['rosemarie-les-jardins', '2023.06', 'Ensemble de Rosemarie – Les Jardins de Musiques', ['jardins', 1202, 1696]],
+  ['kwon-yoan-recital', '2023.01', '권요안 피아노 독주회 (추억, 기억의 조각들)', lost, true],
+  ['rosemarie-les-quatre-coeurs', '2022.10', 'Ensemble de Rosemarie – Les Quatre Coeurs', ['quatrecoeurs', 1246, 1755]],
+  ['rosemarie-le-quatre-de-verts', '2022.06', 'Ensemble de Rosemarie – Le Quatre de Verts', ['quatredeverts', 1252, 1781]],
+  ['jiyoung-falling-in-love', '2021.11', '박지영 독주회 Falling in love', ['fallinginlove', 1600, 2257]],
+  ['rosemarie-enchante', '2016.07', 'Ensemble de Rosemarie – enchanté', ['enchante', 1063, 1447], true],
+  ['rosemarie-violin-duo-2015', '2015.10', 'Ensemble de Rosemarie – 로즈마리 바이올린 두오 리사이틀', ['rosemarie2015', 1118, 1512], true],
+  ['duo-aritta', '2011.07', '정희진·강소연 피아노 듀오 리사이틀 Duo Aritta', lost, true],
+  ['communion-album', '2010.12', '기타리스트 배장흠 · 바이올리니스트 허희정 듀오 앨범 COMMUNION (부제: 공감)', lost, true],
+].map(([slug, date, title, img, noSource]) => ({
+  ...classicBase,
+  slug,
+  date,
+  title,
+  years: date.slice(0, 4),
+  role: noSource ? [...classicBase.role, '원본 파일은 유실됐고, 남은 이미지만 싣습니다.'] : classicBase.role,
+  shots: [{ img, why: classicWhy }],
+}));
+
+// 기타 작업: 4개로 나눴습니다. 이미지는 기존 모음 이미지(others)를 같이 씁니다. 나중에 img만 바꾸면 됩니다.
+const othersImg = ['others', 1890, 1375];
+const othersBase = { field: '로고 · 인쇄물', org: '', position: '', process: '', result: '', reasons: [], role: [] };
+const others = [
+  ['my-noodle', '2011.01', 'MY Noodle (이태원 퓨전 식당) 로고', 'MY Noodle(이태원 퓨전 식당) 타이포그래피 로고'],
+  ['musician-cards', '2010.12', '바이올리니스트·피아니스트 명함', '남다른 명함을 원해 플라스틱 소재에 악기 심볼을 넣었습니다.'],
+  ['tok-show', '2010.12', "'오종철의 TOK' 쇼 (삼성 d'light 행사)", '스크린 이미지, 배너, 인쇄물 등 홍보 디자인'],
+  ['cafe-0559', '2009.07', 'Cafe 05:59 (동교동) 로고와 윈도 디스플레이', '통유리를 고객 후기 게시판으로 써 지나가는 사람을 매장으로 끌었습니다.'],
+].map(([slug, date, title, text]) => ({
+  ...othersBase,
+  slug,
+  date,
+  title,
+  years: date.slice(0, 4),
+  summary: text,
+  problem: text,
+  shots: [{ img: othersImg, why: text }],
+}));
+
+// 홈 목록과 상세 페이지 좌우 넘기기 순서: 날짜 최신순 (같은 날짜는 위에 적은 순서 유지)
+const order = (p) => Number(p.date.replace('.', ''));
+export const projects = [...samsung, ...base, ...classic, ...others]
+  .map((p, i) => ({ p, i }))
+  .sort((a, b) => order(b.p) - order(a.p) || a.i - b.i)
+  .map(({ p }) => p);

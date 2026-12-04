@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/projects.js';
-const { title, description = `${site.role} ${site.name}의 포트폴리오`, current = '' } = Astro.props;
+const { title, description = `${site.role} ${site.name}의 포트폴리오`, home = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const fontCss = (await import('../../public/fonts/pretendardvariable-dynamic-subset.css?raw')).default.replaceAll('url(./', `url(${base}/fonts/`);
 // 첫 화면 글자에 쓰이는 한글 기본 묶음 7개를 미리 받습니다
@@ -21,15 +21,11 @@ const pageTitle = title ? `${title} — MIN CHOI PORTFOLIO` : 'MIN CHOI PORTFOLI
     <style is:inline set:html={fontCss}></style>
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href={`${base}/`}>MIN CHOI · GRAPHIC DESIGNER</a>
-        <nav class="nav" aria-label="주 메뉴">
-          <a href={`${base}/#work`} aria-current={current === 'work' ? 'page' : undefined}>WORKS</a>
-          <a href={`${base}/about/`} aria-current={current === 'about' ? 'page' : undefined}>PROFILE</a>
-        </nav>
-      </div>
-    </header>
+    {!home && (
+      <header class="site-header wrap">
+        <a class="brand mono" href={`${base}/`}>MIN CHOI</a>
+      </header>
+    )}
     <main>
       <slot />
     </main>

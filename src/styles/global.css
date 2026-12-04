@@ -1,26 +1,24 @@
-/* 디자인 기준 (README 참고)
-   색: 어두운 흑백. 바탕 검정 95% #0D0D0D / 글자 흰색 90% #E6E6E6 (순수 흰색·검정은 쓰지 않음)
-       회색1 #B3B3B3 보조 글자 / 회색2 #8C8C8C 라벨·마우스 올림 / 회색3 #262626 선·이미지 바탕
-   서체: Pretendard Variable 하나. 굵기 700(제목) 600(소제목) 500(라벨) 400(본문)
-   그리드: 12단, 간격 24px, 최대 폭 1440px */
+/* 디자인 기준 (요구사항 문서 2026.12.04, ryo.lu 스타일)
+   색: 바탕 #111 / 글자 #E8E8E8 / 회색 #8C8C8C 덜 중요한 글자·라벨 / 선 #2A2A2A
+   서체: 본문 Pretendard(산세리프), 작은 표시(WORKS·CONTACT·연도·날짜)는 고정폭·대문자·넓은 자간
+   링크: 회색 밑줄 */
 
 :root {
-  --paper: #0d0d0d;
-  --ink: #e6e6e6;
+  --paper: #111111;
+  --ink: #e8e8e8;
   --gray1: #b3b3b3;
   --gray2: #8c8c8c;
-  --gray3: #262626;
+  --gray3: #2a2a2a;
   --muted: var(--gray2);
   --line: var(--gray3);
   --hover: var(--gray2);
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --gutter: 24px;
   --side: clamp(20px, 4vw, 64px);
   --max: 1440px;
-  --fs-display: clamp(2.5rem, 6.4vw, 6.5rem);
-  --fs-h1: clamp(2rem, 4.2vw, 4rem);
-  --fs-h2: clamp(1.375rem, 2vw, 1.75rem);
+  --fs-h1: clamp(1.75rem, 3.4vw, 3rem);
   --fs-body: 1.0625rem;
-  --fs-label: 0.8125rem;
+  --fs-label: 0.75rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -46,35 +44,27 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 
 .label {
+  font-family: var(--mono);
+  text-transform: uppercase;
   font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  letter-spacing: 0.14em;
   color: var(--muted);
   line-height: 1.4;
 }
 .num { color: inherit; font-feature-settings: 'tnum'; }
 
-/* 머리말 */
-.site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
-.site-header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 64px; }
-.brand { white-space: nowrap; font-weight: 400; font-size: 1.0625rem; letter-spacing: 0.04em; }
-.brand span { font-weight: 400; color: inherit; letter-spacing: 0.04em; }
-.nav { display: flex; gap: 4px; }
-.nav a { font-weight: 500; font-size: 0.875rem; letter-spacing: 0.06em; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; }
-.nav a:hover { color: var(--hover); }
-.nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+/* 작은 표시: 고정폭, 대문자, 넓은 자간 */
+.mono { font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.5; font-feature-settings: 'tnum'; }
 
-/* 꼬리말 */
-.site-footer { border-top: 1px solid var(--line); margin-top: 160px; padding: 48px 0 64px; }
-.site-footer a { font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.02em; color: var(--muted); line-height: 1.4; }
-.site-footer a:hover { color: var(--hover); }
+/* 링크: 회색 밑줄 */
+.link { text-decoration: underline; text-decoration-color: var(--gray2); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.link:hover { color: var(--gray2); }
 
-@media (max-width: 599px) {
-  .brand { font-size: 0.8125rem; }
-  .nav { gap: 0; margin-right: -4px; }
-  .nav a { padding: 10px 4px; font-size: 0.6875rem; letter-spacing: 0.02em; }
-  .site-footer { margin-top: 96px; }
-}
+/* 상세 페이지 머리말: 이름만 작게 */
+.site-header { padding-top: 32px; }
+.brand { display: inline-block; padding: 8px 0; }
+.brand:hover { color: var(--gray2); }
 
 /* 이미지 매트: 출처마다 배경이 다른 이미지를 같은 바탕 위에 올려 한 사이트로 보이게 합니다 */
 .mat { background: var(--gray3); aspect-ratio: var(--ar, 4 / 3); padding: clamp(16px, 5%, 56px); display: flex; }

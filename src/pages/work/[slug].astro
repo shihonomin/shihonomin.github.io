@@ -18,15 +18,15 @@ const sections = [
   ['결과', p.result],
 ].filter(([, v]) => (Array.isArray(v) ? v.length : v));
 ---
-<Base title={p.title} description={p.summary} current="work">
+<Base title={p.title} description={p.summary}>
   <article>
     <header class="p-head wrap">
       <p class="label">{p.field}</p>
       <h1>{p.title}</h1>
       <p class="lead">{p.summary}</p>
       <dl class="meta">
-        <div><dt class="label">소속</dt><dd>{p.org}</dd></div>
-        <div><dt class="label">맡은 일</dt><dd>{p.position}</dd></div>
+        {p.org && <div><dt class="label">소속</dt><dd>{p.org}</dd></div>}
+        {p.position && <div><dt class="label">맡은 일</dt><dd>{p.position}</dd></div>}
         {p.years && <div><dt class="label">기간</dt><dd>{p.years}</dd></div>}
         <div><dt class="label">분야</dt><dd>{p.field}</dd></div>
       </dl>
@@ -63,7 +63,7 @@ const sections = [
 
     {next && <nav class="next wrap" aria-label="다음 작업">
       <a href={`${base}/work/${next.slug}/`}>
-        <span class="label">다음 작업</span>
+        <span class="label">NEXT</span>
         <span class="next-title">{next.title}</span>
       </a>
     </nav>}
@@ -107,8 +107,8 @@ const sections = [
   }
   .toast:global(.on) { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-  .p-head { padding-top: clamp(56px, 9vw, 128px); padding-bottom: 48px; }
-  .p-head h1 { margin-top: 16px; font-size: var(--fs-h1); font-weight: 700; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
+  .p-head { padding-top: clamp(40px, 6vw, 80px); padding-bottom: 48px; }
+  .p-head h1 { margin-top: 16px; font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
   .lead { margin-top: 20px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.6; color: var(--muted); max-width: 32em; }
   .meta { margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--ink); padding-top: 16px; }
   .meta dd { margin: 4px 0 0; font-weight: 500; font-size: 0.9375rem; line-height: 1.5; }
@@ -134,7 +134,7 @@ const sections = [
 
   .next { margin-top: clamp(80px, 10vw, 160px); }
   .next a { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--ink); }
-  .next-title { font-size: var(--fs-h1); font-weight: 700; letter-spacing: -0.035em; line-height: 1.2; }
+  .next-title { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2; }
   .next a:hover .next-title { color: var(--hover); }
 
   @media (max-width: 599px) { .p-cover :global(.mat) { --ar: 4 / 5 !important; } }
