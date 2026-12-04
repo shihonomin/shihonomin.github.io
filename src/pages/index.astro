@@ -36,9 +36,10 @@ const edu = [
 <Base home>
   <div class="wrap home">
     <header class="intro">
-      <h1 class="mono name">MIN CHOI</h1>
+      <h1 class="mono name">최민 | MIN CHOI</h1>
       <p class="mono updated">UPDATED {updated}</p>
-      <p class="lead">브랜드 리뉴얼, 브랜드 가이드라인, 보고서 디자인 가이드처럼 브랜드가 오래 쓸 기준을 만들어 왔습니다. 인하우스와 대행사에서 총 10년 4개월 일했습니다.</p>
+      <p class="lead">디지털 에이전시에서 콘텐츠의 크리에이티브 방향과 퀄리티를 책임져온 아트디렉터로 일했습니다. 광고대행사, 글로벌 스타트업에서 디자인 팀장과 PL·PM으로 삼성, LG, CJ 등 캠페인에 필요한 마케팅 콘텐츠 디자인과 브랜드 리뉴얼을 진행했습니다.</p>
+      <p class="lead lead-en" lang="en">I worked as an art director at a digital agency, responsible for the creative direction and quality of content. Worked as a design team leader and PL/PM at an advertising agency and a global startup, creating marketing content and leading brand renewals for campaigns at Samsung, LG, and CJ.</p>
     </header>
 
     <section class="block" aria-labelledby="works-title">
@@ -76,7 +77,7 @@ const edu = [
     </section>
 
     <footer class="block contact">
-      <a class="mono link" href={`mailto:${site.email}`}>CONTACT</a>
+      <p lang="en">Please contact me via <a class="link" href={`mailto:${site.email}`}>email</a>.</p>
     </footer>
   </div>
 </Base>
@@ -101,6 +102,7 @@ const edu = [
   .sub { color: var(--muted); font-size: 0.9375rem; }
   .desc { display: block; font-size: 0.9375rem; color: var(--gray1); }
 
+  .lead-en { margin-top: 16px; }
   .contact { padding-top: 0; }
 
   @media (max-width: 599px) {
