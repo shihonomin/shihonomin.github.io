@@ -6,10 +6,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const fontCss = (await import('../../public/fonts/pretendardvariable-dynamic-subset.css?raw')).default.replaceAll('url(./', `url(${base}/fonts/`);
 // 첫 화면 글자에 쓰이는 한글 기본 묶음 7개를 미리 받습니다
 const preloadFonts = [81, 85, 87, 88, 89, 90, 91].map((n) => `${base}/fonts/woff2-dynamic-subset/PretendardVariable.subset.${n}.woff2`);
-const pageTitle = title ? `${title} — ${site.name} 포트폴리오` : `${site.name} — ${site.role} 포트폴리오`;
+const pageTitle = title ? `${title} — MIN CHOI PORTFOLIO` : 'MIN CHOI PORTFOLIO';
 ---
 <!doctype html>
-<html lang="ko">
+<html lang="ko" style="color-scheme: dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,7 +23,7 @@ const pageTitle = title ? `${title} — ${site.name} 포트폴리오` : `${site.
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={`${base}/`}>Min Choi<span> · Graphic Designer</span></a>
+        <a class="brand" href={`${base}/`}>Min Choi<span> · GRAPHIC DESIGNER</span></a>
         <nav class="nav" aria-label="주 메뉴">
           <a href={`${base}/#work`} aria-current={current === 'work' ? 'page' : undefined}>WORKS</a>
           <a href={`${base}/about/`} aria-current={current === 'about' ? 'page' : undefined}>PROFILE</a>

@@ -1,15 +1,15 @@
 /* 디자인 기준 (README 참고)
-   색: 흑백. 흰 #FFFFFF / 검정 #000000 + 회색 3가지
-       회색1 #333333 보조 글자 / 회색2 #767676 라벨·마우스 올림 / 회색3 #E6E6E6 선·이미지 바탕
+   색: 어두운 흑백. 바탕 검정 95% #0D0D0D / 글자 흰색 90% #E6E6E6 (순수 흰색·검정은 쓰지 않음)
+       회색1 #B3B3B3 보조 글자 / 회색2 #8C8C8C 라벨·마우스 올림 / 회색3 #262626 선·이미지 바탕
    서체: Pretendard Variable 하나. 굵기 700(제목) 600(소제목) 500(라벨) 400(본문)
    그리드: 12단, 간격 24px, 최대 폭 1440px */
 
 :root {
-  --paper: #ffffff;
-  --ink: #000000;
-  --gray1: #333333;
-  --gray2: #767676;
-  --gray3: #e6e6e6;
+  --paper: #0d0d0d;
+  --ink: #e6e6e6;
+  --gray1: #b3b3b3;
+  --gray2: #8c8c8c;
+  --gray3: #262626;
   --muted: var(--gray2);
   --line: var(--gray3);
   --hover: var(--gray2);
@@ -58,7 +58,7 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 64px; }
 .brand { white-space: nowrap; font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; }
-.brand span { font-weight: 400; color: var(--gray2); }
+.brand span { font-weight: 400; color: inherit; letter-spacing: 0.04em; }
 .nav { display: flex; gap: 4px; }
 .nav a { font-weight: 500; font-size: 0.875rem; letter-spacing: 0.06em; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; }
 .nav a:hover { color: var(--hover); }
@@ -70,9 +70,10 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 .site-footer a:hover { color: var(--hover); }
 
 @media (max-width: 599px) {
-  .brand { font-size: 0.875rem; }
-  .nav { gap: 0; }
-  .nav a { padding: 10px 6px; font-size: 0.75rem; letter-spacing: 0.04em; }
+  .brand { font-size: 0.8125rem; }
+  .brand span { letter-spacing: 0.01em; }
+  .nav { gap: 0; margin-right: -4px; }
+  .nav a { padding: 10px 4px; font-size: 0.6875rem; letter-spacing: 0.02em; }
   .site-footer { margin-top: 96px; }
 }
 
@@ -83,3 +84,5 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 /* 꽉 찬 카드: 여백과 선 없이 이미지가 칸을 가득 채웁니다 */
 .cover { aspect-ratio: var(--ar, 4 / 3); overflow: hidden; background: var(--gray3); }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
