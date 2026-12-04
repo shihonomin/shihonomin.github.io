@@ -6,10 +6,10 @@ import { projects } from '../../data/projects.js';
 export function getStaticPaths() {
   return projects.map((p, i) => ({
     params: { slug: p.slug },
-    props: { p, next: projects[(i + 1) % projects.length] },
+    props: { p, prev: projects[i - 1] || null, next: projects[i + 1] || null },
   }));
 }
-const { p, next } = Astro.props;
+const { p, prev, next } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const sections = [
   ['문제', p.problem],
@@ -61,16 +61,52 @@ const sections = [
       )}
     </div>}
 
-    <nav class="next wrap" aria-label="다음 작업">
+    {next && <nav class="next wrap" aria-label="다음 작업">
       <a href={`${base}/work/${next.slug}/`}>
         <span class="label">다음 작업</span>
         <span class="next-title">{next.title}</span>
       </a>
-    </nav>
+    </nav>}
+    <div class="swipe" data-prev={prev ? `${base}/work/${prev.slug}/` : ''} data-next={next ? `${base}/work/${next.slug}/` : ''} hidden></div>
+    <p class="toast" role="status" aria-live="polite"></p>
   </article>
 </Base>
 
+<script>
+  // 좌우 스와이프: 왼쪽으로 밀면 다음 작업, 오른쪽으로 밀면 이전 작업.
+  // 더 갈 곳이 없으면 화면 가운데에 안내가 잠깐 떴다가 사라집니다.
+  const nav = document.querySelector('.swipe');
+  const toast = document.querySelector('.toast');
+  let x0 = 0, y0 = 0, t0 = 0, timer = 0;
+  const show = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('on'), 1400);
+  };
+  addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+  addEventListener('touchend', (e) => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 800) return;
+    const url = dx < 0 ? nav.dataset.next : nav.dataset.prev;
+    if (url) location.href = url;
+    else show(dx < 0 ? '마지막 작업입니다' : '첫 번째 작업입니다');
+  }, { passive: true });
+</script>
+
 <style>
+  .toast {
+    position: fixed; left: 50%; top: 50%; z-index: 20;
+    transform: translate(-50%, -50%) scale(0.96);
+    padding: 12px 20px; border-radius: 999px;
+    background: rgba(230, 230, 230, 0.92); color: #1a1a1a;
+    font-size: 0.875rem; font-weight: 500;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .toast:global(.on) { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
   .p-head { padding-top: clamp(56px, 9vw, 128px); padding-bottom: 48px; }
   .p-head h1 { margin-top: 16px; font-size: var(--fs-h1); font-weight: 700; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
   .lead { margin-top: 20px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.6; color: var(--muted); max-width: 32em; }

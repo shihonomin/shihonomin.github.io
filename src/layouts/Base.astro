@@ -23,21 +23,15 @@ const pageTitle = title ? `${title} — MIN CHOI PORTFOLIO` : 'MIN CHOI PORTFOLI
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={`${base}/`}>Min Choi<span> · GRAPHIC DESIGNER</span></a>
+        <a class="brand" href={`${base}/`}>MIN CHOI · GRAPHIC DESIGNER</a>
         <nav class="nav" aria-label="주 메뉴">
           <a href={`${base}/#work`} aria-current={current === 'work' ? 'page' : undefined}>WORKS</a>
           <a href={`${base}/about/`} aria-current={current === 'about' ? 'page' : undefined}>PROFILE</a>
-          <a href={`mailto:${site.email}`}>CONTACT</a>
         </nav>
       </div>
     </header>
     <main>
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-      </div>
-    </footer>
   </body>
 </html>

@@ -17,7 +17,6 @@ const edu = [
   ['2011', '한성대학교 일반대학원 시각커뮤니케이션디자인전공 석사'],
   ['2007', '한성대학교 시각영상디자인전공 학사'],
 ];
-const tools = ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Premiere', 'Lightroom'];
 ---
 <Base title="소개" current="about">
   <section class="wrap head">
@@ -41,13 +40,7 @@ const tools = ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Premiere', 'Lig
   </section>
 
   <section class="wrap block">
-    <h2 class="label">도구</h2>
-    <p class="tools">{tools.join(' · ')}</p>
-  </section>
-
-  <section class="wrap block">
-    <h2 class="label">연락</h2>
-    <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+    <a class="mail" href={`mailto:${site.email}`}>CONTACT</a>
   </section>
 </Base>
 <style>
@@ -65,8 +58,8 @@ const tools = ['Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Premiere', 'Lig
   .c { font-weight: 600; }
   .c em { display: block; font-style: normal; font-weight: 400; color: var(--muted); font-size: 0.9375rem; }
   .d { font-size: 0.9375rem; }
-  .tools { font-weight: 500; }
-  .mail { font-weight: 600; font-size: var(--fs-h2); letter-spacing: -0.02em; }
+  /* 크기는 삭제한 도구 항목의 프로그램명(17px), 굵기·색은 삭제한 하단 이메일(500, 회색2)과 같게 */
+  .mail { font-size: var(--fs-body); font-weight: 500; color: var(--gray2); letter-spacing: 0.02em; }
   .mail:hover { color: var(--hover); }
   @media (max-width: 899px) {
     .block h2, .block > :not(h2) { grid-column: 1 / -1; }
