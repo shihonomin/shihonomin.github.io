@@ -23,11 +23,11 @@ const pageTitle = title ? `${title} — ${site.name} 포트폴리오` : `${site.
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={`${base}/`}>{site.name}<span>{site.nameEn}</span></a>
+        <a class="brand" href={`${base}/`}>Min Choi<span> · Graphic Designer</span></a>
         <nav class="nav" aria-label="주 메뉴">
-          <a href={`${base}/#work`} aria-current={current === 'work' ? 'page' : undefined}>작업</a>
-          <a href={`${base}/about/`} aria-current={current === 'about' ? 'page' : undefined}>소개</a>
-          <a href={`mailto:${site.email}`}>연락</a>
+          <a href={`${base}/#work`} aria-current={current === 'work' ? 'page' : undefined}>WORKS</a>
+          <a href={`${base}/about/`} aria-current={current === 'about' ? 'page' : undefined}>PROFILE</a>
+          <a href={`mailto:${site.email}`}>CONTACT</a>
         </nav>
       </div>
     </header>
@@ -36,7 +36,6 @@ const pageTitle = title ? `${title} — ${site.name} 포트폴리오` : `${site.
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <p class="label">함께 일할 곳을 찾고 있습니다</p>
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </div>
     </footer>

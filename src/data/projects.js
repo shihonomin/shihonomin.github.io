@@ -19,7 +19,7 @@ export const projects = [
     org: '콘텐츠퍼스트 (정규직)',
     position: '디자인 매니저',
     summary: '텍스트로만 전하던 프로모션 소식을, 어디에 놓여도 같은 형태로 쓰이는 워드마크와 캐릭터로 바꿨습니다.',
-    cover: ['tappytoon-character', 760, 825],
+    cover: ['tappytoon-character', 760, 825, 'center top'],
     problem:
       '세일 등 프로모션 소식은 텍스트로만 전해졌습니다. 기존 로고(분홍색, 두 줄로 쌓은 둥근 글자)를 바꿔 브랜드를 더 친근하게 만들고, 전 세계 팬이 한국 웹툰·소설을 쉽게 찾게 해야 했습니다.',
     role: [

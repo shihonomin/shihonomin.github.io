@@ -1,11 +1,11 @@
 ---
-const { img, alt = '', sizes = '100vw', eager = false, ar = '' } = Astro.props;
-const [name, w, h] = img;
+const { img, alt = '', sizes = '100vw', eager = false, ar = '', fit = 'mat' } = Astro.props;
+const [name, w, h, pos] = img;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const src = (s) => `${base}/img/${name}-${s}.webp`;
 const big = Math.min(w, 1600);
 ---
-<div class="mat" style={ar ? `--ar:${ar}` : ''}>
+<div class={fit === 'cover' ? 'cover' : 'mat'} style={ar ? `--ar:${ar}` : ''}>
 <img
   src={src(1600)}
   srcset={`${src(800)} ${Math.min(w, 800)}w, ${src(1600)} ${big}w`}
@@ -15,5 +15,6 @@ const big = Math.min(w, 1600);
   alt={alt}
   loading={eager ? 'eager' : 'lazy'}
   decoding="async"
+  style={pos ? `object-position:${pos}` : undefined}
 />
 </div>

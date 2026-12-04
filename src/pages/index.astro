@@ -1,24 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
-import { site, projects } from '../data/projects.js';
+import { projects, others } from '../data/projects.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const featured = projects.filter((p) => p.featured);
 const pad = (n) => String(n).padStart(2, '0');
+const all = [
+  ...projects.map((p) => ({ href: `${base}/work/${p.slug}/`, img: p.cover, title: p.title, field: p.field, years: p.years })),
+  { href: `${base}/others/`, img: others.img, title: '기타 작업', field: '로고 · 인쇄물', years: '' },
+];
 ---
 <Base current="work">
-  <section class="hero wrap">
-    <p class="label">{site.role} · {site.nameEn}</p>
-    <h1>브랜드가 어디에 놓여도<br class="br-lg" /> 같은 모습으로 보이도록<br class="br-lg" /> 기준을 만듭니다.</h1>
-  </section>
-
   <section id="work" class="featured wrap" aria-labelledby="featured-title">
     <h2 id="featured-title" class="section-title label">(대표 작업)</h2>
     <div class="feat-grid">
       {featured.map((p, i) => (
         <a class={`feat feat-${i + 1}`} href={`${base}/work/${p.slug}/`}>
-          <div class="feat-img"><Pic img={p.cover} alt={`${p.title} 대표 이미지`} sizes="(min-width: 900px) 55vw, 100vw" eager={i < 2} ar={["4 / 3","4 / 5","4 / 5","4 / 3"][i]} /></div>
-          <div class="feat-meta">
+          <Pic img={p.cover} alt={`${p.title} 대표 이미지`} sizes="(min-width: 900px) 55vw, 100vw" eager={i < 2} fit="cover" ar={['4 / 3', '4 / 5', '4 / 5', '4 / 3'][i]} />
+          <div class="meta">
             <span class="label"><span class="num">{pad(i + 1)}</span> {p.field}</span>
             <h3>{p.title}</h3>
             <p>{p.summary}</p>
@@ -28,41 +27,54 @@ const pad = (n) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <section class="index wrap" aria-labelledby="index-title">
-    <h2 id="index-title" class="section-title label">(전체 작업)</h2>
-    <ol class="index-list">
-      {projects.map((p, i) => (
-        <li>
-          <a href={`${base}/work/${p.slug}/`}>
-            <span class="num">{pad(i + 1)}</span>
-            <span class="i-title">{p.title}</span>
-            <span class="i-field">{p.field}</span>
-            <span class="i-year">{p.years}</span>
+  <section class="all wrap" aria-labelledby="all-title">
+    <h2 id="all-title" class="section-title label">(전체 작업)</h2>
+    <ul class="cards" data-batch="6">
+      {all.map((c, i) => (
+        <li class="card-item">
+          <a class="card" href={c.href}>
+            <Pic img={c.img} alt={`${c.title} 대표 이미지`} sizes="(min-width: 1100px) 30vw, (min-width: 600px) 45vw, 100vw" fit="cover" ar="4 / 3" />
+            <div class="meta">
+              <span class="label"><span class="num">{pad(i + 1)}</span> {c.field}{c.years && ` · ${c.years}`}</span>
+              <h3>{c.title}</h3>
+            </div>
           </a>
         </li>
       ))}
-      <li>
-        <a href={`${base}/others/`}>
-          <span class="num">{pad(projects.length + 1)}</span>
-          <span class="i-title">기타 작업</span>
-          <span class="i-field">로고 · 인쇄물</span>
-          <span class="i-year"></span>
-        </a>
-      </li>
-    </ol>
+    </ul>
+    <div class="sentinel" aria-hidden="true"></div>
   </section>
 </Base>
 
-<style>
-  .hero { padding-top: clamp(64px, 12vw, 176px); padding-bottom: clamp(64px, 10vw, 144px); }
-  .hero h1 {
-    margin-top: 24px;
-    font-size: var(--fs-display);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.04em;
-    max-width: 14em;
+<script>
+  // 스크롤 자동 로딩: 처음 6개만 보이고, 목록 끝에 닿으면 6개씩 더 보입니다.
+  // 스크립트가 꺼진 환경에서는 처음부터 모두 보입니다.
+  const list = document.querySelector('.cards');
+  const sentinel = document.querySelector('.sentinel');
+  if (list && sentinel && 'IntersectionObserver' in window) {
+    const items = [...list.querySelectorAll('.card-item')];
+    const batch = Number(list.dataset.batch) || 6;
+    let shown = 0;
+    items.forEach((el) => el.classList.add('is-pending'));
+    const more = () => {
+      items.slice(shown, shown + batch).forEach((el, i) => {
+        el.style.transitionDelay = `${i * 60}ms`;
+        el.classList.remove('is-pending');
+        el.classList.add('is-in');
+      });
+      shown += batch;
+      if (shown >= items.length) io.disconnect();
+    };
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) more();
+    }, { rootMargin: '0px 0px 200px 0px' });
+    more();
+    io.observe(sentinel);
   }
+</script>
+
+<style>
+  .featured { padding-top: clamp(48px, 7vw, 104px); }
   .section-title { padding-bottom: 16px; border-bottom: 1px solid var(--ink); margin-bottom: 40px; }
 
   .feat-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(56px, 8vw, 120px); }
@@ -71,42 +83,32 @@ const pad = (n) => String(n).padStart(2, '0');
   .feat-2 { grid-column: 9 / span 4; align-self: end; }
   .feat-3 { grid-column: 1 / span 5; }
   .feat-4 { grid-column: 6 / span 7; margin-top: clamp(0px, 10vw, 160px); }
-  .feat-img { overflow: hidden; }
-  .feat-img :global(img) { transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
-  .feat:hover .feat-img :global(img) { transform: scale(1.025); }
-  .feat-meta { margin-top: 20px; display: grid; gap: 6px; }
-  .feat-meta h3 { font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.02em; line-height: 1.35; }
-  .feat:hover h3 { color: var(--accent); }
-  .feat-meta p { color: var(--muted); max-width: 34em; }
 
-  .index { margin-top: clamp(96px, 12vw, 176px); }
-  .index-list { list-style: none; padding: 0; }
-  .index-list a {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr) 12rem 7rem;
-    gap: var(--gutter);
-    align-items: baseline;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--line);
-    min-height: 44px;
-  }
-  .index-list a:hover .i-title { color: var(--accent); }
-  .i-title { font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.015em; }
-  .i-field, .i-year { color: var(--muted); font-size: 0.9375rem; }
-  .i-year { text-align: right; font-feature-settings: 'tnum'; }
+  .feat :global(img), .card :global(img) { transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
+  .feat:hover :global(img), .card:hover :global(img) { transform: scale(1.03); }
+  .meta { margin-top: 16px; display: grid; gap: 4px; }
+  .meta h3 { font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.02em; line-height: 1.35; }
+  .meta p { color: var(--gray1); max-width: 34em; }
+  .feat:hover h3, .card:hover h3 { color: var(--hover); }
 
+  .all { margin-top: clamp(96px, 12vw, 176px); }
+  .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(40px, 5vw, 72px); }
+  .card { display: block; }
+  .cards .meta h3 { font-size: 1.1875rem; }
+  .card-item:global(.is-in) { animation: rise 0.5s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .card-item:global(.is-in) { animation: none; } }
+  .card-item:global(.is-pending) { display: none; }
+  .sentinel { height: 1px; }
+
+  @media (max-width: 1099px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 899px) {
-    .br-lg { display: none; }
     .feat-1, .feat-2, .feat-3, .feat-4 { grid-column: 1 / -1; margin-top: 0; }
-    .feat :global(.mat) { --ar: 4 / 3 !important; }
+    .feat :global(.cover) { --ar: 4 / 3 !important; }
   }
   @media (min-width: 600px) and (max-width: 899px) {
     .feat-1, .feat-3 { grid-column: 1 / span 6; }
     .feat-2, .feat-4 { grid-column: 7 / span 6; align-self: start; }
   }
-  @media (max-width: 599px) {
-    .index-list a { grid-template-columns: 2.25rem minmax(0, 1fr); row-gap: 2px; }
-    .i-field { grid-column: 2; }
-    .i-year { display: none; }
-  }
+  @media (max-width: 599px) { .cards { grid-template-columns: 1fr; } }
 </style>
