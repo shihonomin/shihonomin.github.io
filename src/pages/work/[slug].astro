@@ -12,8 +12,8 @@ export function getStaticPaths() {
 const { p, prev, next } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const sections = [
-  ['문제', p.problem],
-  ['내 역할', p.role],
+  ['Request', p.problem],
+  ['Role', p.role],
   ['과정', p.process],
   ['결과', p.result],
 ].filter(([, v]) => (Array.isArray(v) ? v.length : v));
@@ -26,9 +26,9 @@ const sections = [
       <p class="lead">{p.summary}</p>
       <dl class="meta">
         {p.org && <div><dt class="label">소속</dt><dd>{p.org}</dd></div>}
-        {p.position && <div><dt class="label">맡은 일</dt><dd>{p.position}</dd></div>}
+        {p.position && <div><dt class="label">역할</dt><dd>{p.position}</dd></div>}
         {p.years && <div><dt class="label">기간</dt><dd>{p.years}</dd></div>}
-        <div><dt class="label">분야</dt><dd>{p.field}</dd></div>
+        <div><dt class="label">카테고리</dt><dd>{p.field}</dd></div>
       </dl>
     </header>
 
@@ -110,10 +110,10 @@ const sections = [
   .p-head { padding-top: clamp(40px, 6vw, 80px); padding-bottom: 48px; }
   .p-head h1 { margin-top: 16px; font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
   .lead { margin-top: 20px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.6; color: var(--muted); max-width: 32em; }
-  .meta { margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--ink); padding-top: 16px; }
+  .meta { margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--line-strong); padding-top: 16px; }
   .meta dd { margin: 4px 0 0; font-weight: 500; font-size: 0.9375rem; line-height: 1.5; }
   .p-cover { margin: 0 auto; }
-  .p-cover figcaption { margin-top: 16px; max-width: 40em; padding-top: 12px; border-top: 1px solid var(--ink); }
+  .p-cover figcaption { margin-top: 16px; max-width: 40em; padding-top: 12px; border-top: 1px solid var(--line-strong); }
 
   .p-body { margin-top: clamp(64px, 9vw, 128px); }
   .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: 32px 0; border-top: 1px solid var(--line); }
@@ -123,17 +123,17 @@ const sections = [
   .txt ul { padding-left: 1.1em; display: grid; gap: 8px; }
 
   .p-shots { margin-top: clamp(80px, 10vw, 160px); }
-  .section-title { padding-bottom: 16px; border-bottom: 1px solid var(--ink); margin-bottom: 48px; }
+  .section-title { padding-bottom: 16px; border-bottom: 1px solid var(--line-strong); margin-bottom: 48px; }
   .shot { margin: 0 0 clamp(64px, 8vw, 120px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
   .shot-img { grid-column: 1 / span 8; }
-  .shot figcaption { grid-column: 9 / span 4; font-size: 1rem; line-height: 1.75; border-top: 1px solid var(--ink); padding-top: 12px; }
+  .shot figcaption { grid-column: 9 / span 4; font-size: 1rem; line-height: 1.75; border-top: 1px solid var(--line-strong); padding-top: 12px; }
   .shot-r .shot-img { grid-column: 5 / span 8; order: 2; }
   .shot-r figcaption { grid-column: 1 / span 4; order: 1; }
   .reasons { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
   .reasons li { grid-column: 5 / span 7; padding: 16px 0; border-top: 1px solid var(--line); font-size: 1.0625rem; }
 
-  .next { margin-top: clamp(80px, 10vw, 160px); }
-  .next a { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--ink); }
+  .next { margin-top: clamp(80px, 10vw, 160px); padding-bottom: clamp(72px, 9vw, 140px); }
+  .next a { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
   .next-title { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2; }
   .next a:hover .next-title { color: var(--hover); }
 

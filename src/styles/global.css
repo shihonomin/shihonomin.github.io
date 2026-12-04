@@ -11,6 +11,7 @@
   --gray3: #2a2a2a;
   --muted: var(--gray2);
   --line: var(--gray3);
+  --line-strong: rgba(232, 232, 232, 0.6); /* 밝은 선: 글자색의 60% */
   --hover: var(--gray2);
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --gutter: 24px;
