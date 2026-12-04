@@ -14,8 +14,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const sections = [
   ['Request', p.problem],
   ['Role', p.role],
-  ['과정', p.process],
-  ['결과', p.result],
+  ['Process', p.process],
+  ['Result', p.result],
 ].filter(([, v]) => (Array.isArray(v) ? v.length : v));
 ---
 <Base title={p.title} description={p.summary}>
@@ -24,18 +24,21 @@ const sections = [
       <p class="label">{p.field}</p>
       <h1>{p.title}</h1>
       <p class="lead">{p.summary}</p>
-      <dl class="meta">
-        {p.org && <div><dt class="label">소속</dt><dd>{p.org}</dd></div>}
-        {p.position && <div><dt class="label">역할</dt><dd>{p.position}</dd></div>}
-        {p.years && <div><dt class="label">기간</dt><dd>{p.years}</dd></div>}
-        <div><dt class="label">카테고리</dt><dd>{p.field}</dd></div>
-      </dl>
     </header>
 
     <figure class="p-cover wrap">
       <Pic img={p.shots[0].img} alt={`${p.title} 대표 이미지`} sizes="(min-width: 1440px) 1312px, 92vw" eager ar="16 / 10" />
       <figcaption>{p.shots[0].why}</figcaption>
     </figure>
+
+    <div class="p-meta wrap">
+      <dl class="meta">
+          {p.org && <div><dt class="label">소속</dt><dd>{p.org}</dd></div>}
+          {p.position && <div><dt class="label">역할</dt><dd>{p.position}</dd></div>}
+          {p.years && <div><dt class="label">기간</dt><dd>{p.years}</dd></div>}
+          <div><dt class="label">카테고리</dt><dd>{p.field}</dd></div>
+      </dl>
+    </div>
 
     <div class="p-body wrap">
       {sections.map(([k, v], i) => (
@@ -110,7 +113,7 @@ const sections = [
   .p-head { padding-top: clamp(40px, 6vw, 80px); padding-bottom: 48px; }
   .p-head h1 { margin-top: 16px; font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
   .lead { margin-top: 20px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.6; color: var(--muted); max-width: 32em; }
-  .meta { margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--line-strong); padding-top: 16px; }
+  .meta { margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
   .meta dd { margin: 4px 0 0; font-weight: 500; font-size: 0.9375rem; line-height: 1.5; }
   .p-cover { margin: 0 auto; }
   .p-cover figcaption { margin-top: 16px; max-width: 40em; padding-top: 12px; border-top: 1px solid var(--line-strong); }
@@ -132,7 +135,7 @@ const sections = [
   .reasons { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
   .reasons li { grid-column: 5 / span 7; padding: 16px 0; border-top: 1px solid var(--line); font-size: 1.0625rem; }
 
-  .next { margin-top: clamp(80px, 10vw, 160px); padding-bottom: clamp(72px, 9vw, 140px); }
+  .next { margin-top: clamp(80px, 10vw, 160px); padding-bottom: clamp(65px, 8.1vw, 126px); }
   .next a { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
   .next-title { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2; }
   .next a:hover .next-title { color: var(--hover); }
