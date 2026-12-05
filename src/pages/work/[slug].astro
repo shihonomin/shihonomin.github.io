@@ -16,7 +16,9 @@ export function getStaticPaths() {
 const { p, prev, next } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // 순서: Objective(설명·결과) → Approach(해결 방법)
-const sections = [['Objective', p.objective], ['Approach', p.approach]].filter(([, v]) => v);
+const t = p.text;
+const paras = (v) => (v ? v.split(/\n\s*\n/) : []);
+const sections = [['Objective', t.o, t.oe], ['Approach', t.a, t.ae]].filter(([, ko, en]) => ko || en);
 const meta = [p.org, p.years, p.field].filter(Boolean);
 ---
 <Base title={p.title} description={p.summary}>
@@ -35,10 +37,13 @@ const meta = [p.org, p.years, p.field].filter(Boolean);
     </div>
 
     <div class="p-body wrap">
-      {sections.map(([k, v]) => (
+      {sections.map(([k, ko, en]) => (
         <section class="row">
           <h2 class="label">{k}</h2>
-          <div class="txt">{v.split(/\n\s*\n/).map((t) => <p>{t}</p>)}</div>
+          <div class="txt">
+            {paras(ko).map((x) => <p>{x}</p>)}
+            {paras(en).map((x) => <p class="en" lang="en">{x}</p>)}
+          </div>
         </section>
       ))}
     </div>
@@ -108,6 +113,7 @@ const meta = [p.org, p.years, p.field].filter(Boolean);
   .row h2 { font-size: var(--fs-label); margin-bottom: 12px; }
   .txt { max-width: 48em; font-size: calc(1.125rem * var(--k)); line-height: 1.8; }
   .txt p + p { margin-top: 1em; } /* 문단 사이 간격 */
+  .txt .en { opacity: 0.8; } /* 영문: 국문보다 80% 밝기 */
 
   /* 맨 아래: 왼쪽 NEXT, 오른쪽 끝 PREV. 위에 전체 폭 선 */
   .pager { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: clamp(80px, 10vw, 160px); padding-bottom: clamp(65px, 8.1vw, 126px); }
