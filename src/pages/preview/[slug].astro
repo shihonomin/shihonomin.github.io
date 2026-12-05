@@ -1,0 +1,204 @@
+---
+// [미리보기] 새 상세 페이지 구성 — 확정 전까지 /preview/ 에서만 보임
+// 상세 페이지 구성 (위에서 아래 순서)
+// 제목 → 이미지 전부(위에서부터 차례로) → 정보 줄(· 소속 · 기간 · 카테고리) → Objective 글 → Approach 글 → NEXT · PREV
+// Objective·Approach는 한 열: 작은 제목(라벨) 아래에 글
+// 글은 모두 src/data/projects.js 에서 가져옵니다.
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects.js';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, prev: projects[i - 1] || null, next: projects[i + 1] || null },
+  }));
+}
+const { p, prev, next } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// 순서: Objective(설명·결과) → Approach(해결 방법)
+const t = p.text;
+const paras = (v) => (v ? v.split(/\n\s*\n/) : []);
+const sections = [['Objective', t.o, t.oe], ['Approach', t.a, t.ae]].filter(([, ko, en]) => ko || en);
+const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테고리
+// 캐러셀: 지금은 있는 이미지를 반복해 5장으로 채웁니다 (새 이미지를 shots에 넣으면 그 순서대로 나옵니다)
+const COUNT = 5;
+const slides = Array.from({ length: Math.max(COUNT, p.shots.length) }, (_, i) => p.shots[i % p.shots.length]);
+const src = (name, size) => `${base}/img/${name}-${size}.webp`;
+// 캐러셀 높이 기준: 가장 세로로 긴 이미지의 비율 (그 이미지가 화면 폭에 꽉 차는 높이)
+const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
+---
+<Base title={p.title} description={p.summary}>
+  <article class="detail">
+    <header class="hero" style={`background-image:url(${src(p.shots[0].img[0], 1600)})`}>
+      <h1>{p.title}</h1>
+    </header>
+    {meta.length > 0 && <div class="wrap"><ul class="meta">{meta.map((m) => <li>{m}</li>)}</ul></div>}
+
+    <div class="p-body wrap">
+      {sections.map(([k, ko, en]) => (
+        <section class="row">
+          <h2 class="label">{k}</h2>
+          <div class="txt">
+            {paras(ko).map((x) => <p>{x}</p>)}
+            {paras(en).map((x) => <p class="en" lang="en">{x}</p>)}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="gallery wrap">
+      {p.shots.map((s, i) => {
+        const [n, w, h] = s.img;
+        return <img src={src(n, 1600)} srcset={`${src(n, 800)} ${Math.min(w, 800)}w, ${src(n, 1600)} ${Math.min(w, 1600)}w`} sizes="(min-width: 1180px) 1100px, 92vw" width={w} height={h} alt={`${p.title} 이미지 ${i + 1}`} loading="lazy" decoding="async" />;
+      })}
+    </div>
+
+    <nav class="pager" aria-label="다른 작업으로 이동">
+      <div class="pager-in wrap">
+        <span class="pager-slot pager-l">{prev && <a href={`${base}/preview/${prev.slug}/`} aria-label="더 최신 작업"><span class="t">NEWER</span></a>}</span>
+        <span class="pager-slot pager-c"><a href={`${base}/`} aria-label="작업 목록"><span class="t">INDEX</span></a></span>
+        <span class="pager-slot pager-r">{next && <a href={`${base}/preview/${next.slug}/`} aria-label="더 오래된 작업"><span class="t">OLDER</span></a>}</span>
+      </div>
+    </nav>
+    <div class="swipe" data-prev={prev ? `${base}/preview/${prev.slug}/` : ''} data-next={next ? `${base}/preview/${next.slug}/` : ''} hidden></div>
+    <p class="toast" role="status" aria-live="polite"></p>
+  </article>
+</Base>
+
+<script>
+  // 하단 바 누름 효과: 글자가 눌리며 가로 선으로 줄어든 뒤 이동
+  // NEWER는 선이 왼쪽으로, OLDER는 오른쪽으로 살짝 밀려 가는 방향을 보여 줍니다
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function leave(a) {
+    if (reduce) { location.href = a.href; return; }
+    document.querySelector('.pager').classList.remove('hide');
+    a.classList.add('go');
+    setTimeout(() => { location.href = a.href; }, 300);
+  }
+  document.querySelectorAll('.pager a').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    leave(a);
+  }));
+  // 뒤로 가기로 돌아왔을 때 눌린 상태가 남지 않게
+  addEventListener('pageshow', () => document.querySelectorAll('.pager a.go').forEach((a) => a.classList.remove('go')));
+
+  // 좌우 스와이프: 왼쪽으로 밀면 더 오래된 작업(OLDER), 오른쪽으로 밀면 더 최신 작업(NEWER).
+  // 더 갈 곳이 없으면 화면 가운데에 안내가 잠깐 떴다가 사라집니다.
+  const nav = document.querySelector('.swipe');
+  const toast = document.querySelector('.toast');
+  let x0 = 0, y0 = 0, t0 = 0, timer = 0;
+  const show = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('on'), 1400);
+  };
+  // 화면 양끝 24px에서 시작한 밀기는 무시합니다 (iPhone Safari의 뒤로/앞으로 가기 제스처와 겹치지 않게)
+  const EDGE = 24;
+  let on = false;
+  addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    on = e.touches.length === 1 && t.clientX > EDGE && t.clientX < innerWidth - EDGE; // 캐러셀 안에서는 이미지만 넘김
+    x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+  }, { passive: true });
+  // 손가락이 가로로 움직이는 동안에는 화면이 좌우로 밀리지 않게 막습니다 (세로 스크롤과 확대는 그대로)
+  addEventListener('touchmove', (e) => {
+    if (!on || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) e.preventDefault();
+  }, { passive: false });
+  addEventListener('touchend', (e) => {
+    if (!on) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 800) return;
+    const link = document.querySelector(dx < 0 ? '.pager-r a' : '.pager-l a');
+    if (link) leave(link);
+    else show(dx < 0 ? '가장 오래된 작업입니다' : '가장 최신 작업입니다');
+  }, { passive: true });
+
+  // 하단 바: 처음엔 보이고, 내리면 숨고, 올리면 나타남 (맨 아래에 닿으면 다시 보임)
+  const bar = document.querySelector('.pager');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    const atEnd = innerHeight + y >= document.documentElement.scrollHeight - 4;
+    if (atEnd || y < 40) bar.classList.remove('hide');
+    else if (y > lastY + 6) bar.classList.add('hide');
+    else if (y < lastY - 6) bar.classList.remove('hide');
+    if (Math.abs(y - lastY) > 6) lastY = y;
+  }, { passive: true });
+</script>
+
+<style>
+  /* 글자 크기: 제목 48px → 40px. 다른 글자도 같은 비율(40/48)로 맞춤 */
+  .detail { --k: 0.8333; --fs-h1: clamp(1.4583rem, 2.267vw, 2rem); --fs-label: calc(0.75rem * var(--k)); --fs-body: calc(1.0625rem * var(--k)); font-size: var(--fs-body); }
+
+  .toast {
+    position: fixed; left: 50%; top: 50%; z-index: 20;
+    transform: translate(-50%, -50%) scale(0.96);
+    padding: 12px 20px; border-radius: 999px;
+    background: var(--toast-bg); color: var(--toast-ink);
+    font-size: 0.875rem; font-weight: 500;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .toast:global(.on) { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+
+  /* 무드 영역: 첫 이미지를 가득 채우고 어둡게, 가운데 흰색 제목 (컴퓨터 16:9, 휴대폰 4:3) */
+  .hero { position: relative; aspect-ratio: 16 / 9; max-height: 80svh; width: 100%; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; padding: 0 var(--side); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
+  .hero h1 { position: relative; color: #fff; font-weight: 300; font-size: clamp(1.5rem, 3.4vw, 3rem); letter-spacing: -0.02em; line-height: 1.25; text-align: center; max-width: 20em; }
+  @media (max-width: 599px) { .hero { aspect-ratio: 4 / 3; } }
+  .meta { margin-top: 16px !important; }
+  /* 이미지 목록: 원본 비율 그대로 위에서 아래로 */
+  .gallery { display: grid; gap: var(--gutter); max-width: calc(1100px + 2 * var(--side)); margin-top: 16px; }
+  .gallery img { width: 100%; height: auto; display: block; }
+  /* 정보 줄: 항목마다 앞에 · */
+  .meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
+  .meta li { font-weight: 500; font-size: calc(0.9375rem * var(--k)); line-height: 1.5; }
+  .meta li + li::before { content: '|'; opacity: 0.4; margin: 0 12px; } /* 항목 사이 구분선 */
+
+  .p-body { margin-top: 32px; } /* 정보 줄 아래 간격: Objective·Approach 사이와 같게 */
+  /* 글: 한 열. 선은 전체 폭, 글은 읽기 좋게 48em까지 */
+  .row { padding: 32px 0; border-top: 1px solid var(--line); }
+  .row h2 { font-size: var(--fs-label); margin-bottom: 12px; }
+  .txt { max-width: 48em; font-size: calc(1.125rem * var(--k)); line-height: 1.8; }
+  .txt p + p { margin-top: 1em; } /* 문단 사이 간격 */
+  .txt .en { opacity: 0.8; font-size: calc(1.125rem * var(--k) - 1pt); } /* 영문: 국문보다 80% 밝기, 1pt 작게 */
+
+  /* 하단 떠 있는 바: 왼쪽 NEWER(더 최신), 가운데 INDEX, 오른쪽 OLDER(더 오래된)
+     글자 휴대폰 15px ~ 컴퓨터 18px, 누르는 높이 52px(컴퓨터 60px). 내리면 숨고 올리면 나타남 */
+  .detail { padding-bottom: 120px; } /* 마지막 글이 바에 가리지 않게 */
+  .pager { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+    background: var(--paper); background: color-mix(in srgb, var(--paper) 92%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line-mid); padding-bottom: env(safe-area-inset-bottom); /* 위 선: 기본 선과 밝은 선의 중간 */
+    transition: transform 0.25s ease; }
+  .pager:global(.hide) { transform: translateY(100%); }
+  .pager-in { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 16px; align-items: center; }
+  .pager-l { justify-self: start; }
+  .pager-c { justify-self: center; }
+  .pager-r { justify-self: end; }
+  .pager a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 4px; font-size: clamp(0.9375rem, 1.25vw, 1.125rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+  .pager-l a { margin-left: -4px; }
+  .pager-r a { margin-right: -4px; }
+  .pager a:hover { color: var(--hover); }
+  /* 누름 효과 */
+  .pager a { position: relative; -webkit-tap-highlight-color: transparent; }
+  .pager .t { display: inline-block; transition: transform 0.18s ease, opacity 0.18s ease; }
+  .pager a:active .t { transform: scale(0.94); }
+  .pager a::after { content: ''; position: absolute; left: 14%; right: 14%; top: 50%; height: 2px; margin-top: -1px; background: currentColor; transform: translateX(0) scaleX(0); transition: transform 0.22s ease 0.06s; pointer-events: none; }
+  .pager a:global(.go) .t { transform: scaleY(0.06); opacity: 0; }
+  .pager a:global(.go)::after { transform: translateX(0) scaleX(1); }
+  .pager-l a:global(.go)::after { transform: translateX(-10px) scaleX(1); }
+  .pager-r a:global(.go)::after { transform: translateX(10px) scaleX(1); }
+  @media (prefers-reduced-motion: reduce) { .pager .t, .pager a::after { transition: none; } }
+  @media (min-width: 900px) { .pager a { min-height: 60px; } }
+  @media (prefers-reduced-motion: reduce) { .pager { transition: none; } }
+
+  /* 컴퓨터 화면: 제목 한 줄로 (넘치면 … 처리) */
+</style>
