@@ -24,12 +24,21 @@ const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테�
 const COUNT = 5;
 const slides = Array.from({ length: Math.max(COUNT, p.shots.length) }, (_, i) => p.shots[i % p.shots.length]);
 const src = (name, size) => `${base}/img/${name}-${size}.webp`;
+// 이미지 줄 구성 (studiofnt 참고): 가로형(가로÷세로 ≥ 1.2)은 한 줄에 1장 가득, 세로형·정사각형은 2장씩 나란히
+const rows = [];
+let pair = [];
+for (const s of p.shots) {
+  const [, w, h] = s.img;
+  if (w / h >= 1.2) { if (pair.length) { rows.push(pair); pair = []; } rows.push([s]); rows[rows.length - 1].full = true; }
+  else { pair.push(s); if (pair.length === 2) { rows.push(pair); pair = []; } }
+}
+if (pair.length) rows.push(pair);
 // 캐러셀 높이 기준: 가장 세로로 긴 이미지의 비율 (그 이미지가 화면 폭에 꽉 차는 높이)
 const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
 ---
 <Base title={p.title} description={p.summary}>
   <article class="detail">
-    <header class="hero" style={`background-image:url(${src(p.shots[0].img[0], 1600)})`}>
+    <header class="hero hero-w" style={`background-image:url(${src(p.shots[0].img[0], 1600)})`}>
       <h1>{p.title}</h1>
     </header>
     {meta.length > 0 && <div class="wrap"><ul class="meta">{meta.map((m) => <li>{m}</li>)}</ul></div>}
@@ -47,10 +56,14 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
     </div>
 
     <div class="gallery wrap">
-      {p.shots.map((s, i) => {
-        const [n, w, h] = s.img;
-        return <img style={`--r:${(w / h).toFixed(4)}`} src={src(n, 1600)} srcset={`${src(n, 800)} ${Math.min(w, 800)}w, ${src(n, 1600)} ${Math.min(w, 1600)}w`} sizes="(min-width: 1180px) 1100px, 92vw" width={w} height={h} alt={`${p.title} 이미지 ${i + 1}`} loading="lazy" decoding="async" />;
-      })}
+      {rows.map((row) => (
+        <div class={`g-row ${row.full ? 'g-full' : 'g-pair'}`}>
+          {row.map((s) => {
+            const [n, w, h] = s.img;
+            return <img src={src(n, 1600)} srcset={`${src(n, 800)} ${Math.min(w, 800)}w, ${src(n, 1600)} ${Math.min(w, 1600)}w`} sizes={row.full ? '(min-width: 1440px) 1312px, 92vw' : '(min-width: 600px) 46vw, 92vw'} width={w} height={h} alt={p.title} loading="lazy" decoding="async" />;
+          })}
+        </div>
+      ))}
     </div>
 
     <nav class="pager" aria-label="다른 작업으로 이동">
@@ -149,22 +162,19 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
 
 
   /* 무드 영역: 첫 이미지를 가득 채우고 어둡게, 가운데 흰색 제목 (높이 절반: 태블릿·PC 42:9, 휴대폰 32:9, 최대 화면 높이의 22.5%) */
-  .hero { position: relative; aspect-ratio: 42 / 9; max-height: 22.5vh; max-height: 22.5svh; width: 100%; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; padding: 0 var(--side); }
+  .hero { position: relative; max-width: calc(min(100vw, var(--max)) - 2 * var(--side)); margin: 0 auto; aspect-ratio: 42 / 9; max-height: 22.5vh; max-height: 22.5svh; width: 100%; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; padding: 0 var(--side); }
+  /* 무드 영역 폭 = 아래 이미지 폭 (화면 전체가 아님) → 확대가 덜 됨 */
   .hero::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
   .hero h1 { position: relative; color: #fff; font-weight: 300; font-size: clamp(1.5rem, 3.4vw, 3rem); letter-spacing: -0.02em; line-height: 1.25; text-align: center; max-width: 20em; }
   @media (max-width: 599px) { .hero { aspect-ratio: 32 / 9; } }
   .meta { margin-top: 16px !important; }
-  /* 이미지 목록
-     휴대폰: 원본 비율 그대로 위에서 아래로
-     태블릿·PC: 최대 폭 1100px 안에서 같은 높이의 줄에 비율대로 타일 배치 */
-  .gallery { display: grid; gap: var(--gutter); max-width: calc(1100px + 2 * var(--side)); margin-top: 16px; margin-left: max(0px, calc((100vw - var(--max)) / 2)); margin-right: auto; } /* 위 글과 왼쪽 시작선 맞춤 */
+  /* 이미지 목록 (studiofnt 참고)
+     휴대폰: 모두 한 장씩 위에서 아래로
+     태블릿·PC: 가로형은 콘텐츠 폭 가득 1장, 세로형은 2장씩 나란히, 간격 24px */
+  .gallery { margin-top: 16px; display: grid; gap: var(--gutter); }
+  .g-row { display: grid; gap: var(--gutter); align-items: start; }
   .gallery img { width: 100%; height: auto; display: block; }
-  /* 태블릿·PC: 줄 높이를 모니터 높이 기준(화면 높이의 28%, 160~300px)으로 맞추고 가로는 비율대로 → 한 줄에 3~5개 */
-  @media (min-width: 600px) {
-    .gallery { display: flex; flex-wrap: wrap; --rh: clamp(160px, 28vh, 300px); }
-    .gallery img { flex: var(--r) 1 calc(var(--r) * var(--rh)); width: 0; height: auto; aspect-ratio: var(--r); object-fit: cover; }
-    .gallery::after { content: ''; flex: 999 1 0; } /* 마지막 줄이 과하게 늘어나지 않게 */
-  }
+  @media (min-width: 600px) { .g-pair { grid-template-columns: 1fr 1fr; } }
   /* 정보 줄: 항목마다 앞에 · */
   .meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
   .meta li { font-weight: 500; font-size: calc(0.9375rem * var(--k)); line-height: 1.5; }
