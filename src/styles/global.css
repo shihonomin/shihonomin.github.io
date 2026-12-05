@@ -23,7 +23,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; }
+/* 모바일 좌우 흔들림 방지: 가로 넘침을 자르고, 손가락 가로 이동으로 화면이 밀리지 않게 함 (상세 페이지 스와이프 이동은 그대로 작동) */
+body { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
 body {
   margin: 0;
   background: var(--paper);
