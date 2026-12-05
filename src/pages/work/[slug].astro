@@ -66,9 +66,9 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
 
     <nav class="pager" aria-label="다른 작업으로 이동">
       <div class="pager-in wrap">
-        <span class="pager-slot pager-l">{next && <a href={`${base}/work/${next.slug}/`}>NEXT →</a>}</span>
+        <span class="pager-slot pager-l">{prev && <a href={`${base}/work/${prev.slug}/`}>PREV</a>}</span>
         <span class="pager-slot pager-c"><a href={`${base}/`}>INDEX</a></span>
-        <span class="pager-slot pager-r">{prev && <a href={`${base}/work/${prev.slug}/`}>← PREV</a>}</span>
+        <span class="pager-slot pager-r">{next && <a href={`${base}/work/${next.slug}/`}>NEXT</a>}</span>
       </div>
     </nav>
     <div class="swipe" data-prev={prev ? `${base}/work/${prev.slug}/` : ''} data-next={next ? `${base}/work/${next.slug}/` : ''} hidden></div>
@@ -137,6 +137,35 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
   bNext.addEventListener('click', () => go(current() + 1));
   track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); } });
   track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+
+  // 컴퓨터: 마우스로 이미지를 잡고 끌어서 넘기기 (휴대폰 밀기와 같게)
+  let drag = null, justDragged = false;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, start: current(), moved: false, id: e.pointerId };
+    track.classList.add('dragging');
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; track.setPointerCapture(drag.id); }
+    if (drag.moved) track.scrollLeft = drag.left - dx;
+  });
+  const endDrag = (e) => {
+    if (!drag) return;
+    const { moved, start, x } = drag;
+    const dx = e.clientX - x;
+    drag = null;
+    justDragged = moved;
+    if (!moved) { track.classList.remove('dragging'); return; }
+    let i = current();
+    if (i === start && Math.abs(dx) > 40) i = start + (dx < 0 ? 1 : -1); // 조금만 끌어도 한 장 넘김
+    go(i);
+    setTimeout(() => track.classList.remove('dragging'), 450); // 부드럽게 멈춘 뒤 자석 정렬 복원
+  };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('click', (e) => { if (justDragged) { e.preventDefault(); e.stopPropagation(); justDragged = false; } }, true);
   addEventListener('resize', update);
   update();
 
@@ -168,7 +197,7 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
   }
   .toast:global(.on) { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-  .p-head { padding-top: clamp(40px, 6vw, 80px); padding-bottom: 48px; }
+  .p-head { padding-top: 32px; padding-bottom: 16px; } /* 제목을 맨 위로, 이미지와 간격 16px */
   .p-head h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
 
   /* 캐러셀: 회색 틀 없이 이미지만. 높이는 화면에 맞춰 자동
@@ -178,6 +207,8 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
     --h: min(70svh, calc((100vw - 2 * var(--side)) / var(--r))); }
   .track { position: relative; display: flex; gap: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); padding: 0 var(--pad); scrollbar-width: none; touch-action: pan-x pan-y pinch-zoom; }
   .track::-webkit-scrollbar { display: none; }
+  @media (hover: hover) and (pointer: fine) { .track { cursor: grab; } }
+  .track:global(.dragging) { cursor: grabbing; scroll-snap-type: none; }
   .track:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .slide { flex: 0 0 auto; margin: 0; height: var(--h); scroll-snap-align: start; }
   .slide img { display: block; height: 100%; width: auto; max-width: calc(100vw - 2 * var(--side)); object-fit: contain; user-select: none; -webkit-user-select: none; }
@@ -207,24 +238,24 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
   .txt p + p { margin-top: 1em; } /* 문단 사이 간격 */
   .txt .en { opacity: 0.8; font-size: calc(1.125rem * var(--k) - 1pt); } /* 영문: 국문보다 80% 밝기, 1pt 작게 */
 
-  /* 하단 떠 있는 바: 왼쪽 NEXT →, 가운데 INDEX, 오른쪽 ← PREV
-     글자 휴대폰 15px ~ 컴퓨터 18px, 누르는 높이 48px(컴퓨터 56px). 내리면 숨고 올리면 나타남 */
+  /* 하단 떠 있는 바: 왼쪽 PREV, 가운데 INDEX, 오른쪽 NEXT
+     글자 휴대폰 15px ~ 컴퓨터 18px, 누르는 높이 52px(컴퓨터 60px). 내리면 숨고 올리면 나타남 */
   .detail { padding-bottom: 120px; } /* 마지막 글이 바에 가리지 않게 */
   .pager { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
     background: var(--paper); background: color-mix(in srgb, var(--paper) 92%, transparent);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--line-strong); padding-bottom: env(safe-area-inset-bottom); /* 위 선을 밝게 해 뒤 페이지와 구분 */
     transition: transform 0.25s ease; }
   .pager:global(.hide) { transform: translateY(100%); }
   .pager-in { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 16px; align-items: center; }
   .pager-l { justify-self: start; }
   .pager-c { justify-self: center; }
   .pager-r { justify-self: end; }
-  .pager a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; font-size: clamp(0.9375rem, 1.25vw, 1.125rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+  .pager a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 4px; font-size: clamp(0.9375rem, 1.25vw, 1.125rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
   .pager-l a { margin-left: -4px; }
   .pager-r a { margin-right: -4px; }
   .pager a:hover { color: var(--hover); }
-  @media (min-width: 900px) { .pager a { min-height: 56px; } }
+  @media (min-width: 900px) { .pager a { min-height: 60px; } }
   @media (prefers-reduced-motion: reduce) { .pager { transition: none; } }
 
   /* 컴퓨터 화면: 제목 한 줄로 (넘치면 … 처리) */

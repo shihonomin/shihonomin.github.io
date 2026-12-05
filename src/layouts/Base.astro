@@ -24,11 +24,6 @@ const pageTitle = title ? `${title} — MIN CHOI PORTFOLIO` : 'MIN CHOI PORTFOLI
     <style is:inline set:html={fontCss}></style>
   </head>
   <body>
-    {!home && (
-      <header class="site-header wrap">
-        <a class="brand mono" href={`${base}/`}>← INDEX</a>
-      </header>
-    )}
     <main>
       <slot />
     </main>
