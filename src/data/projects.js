@@ -103,11 +103,17 @@ export const texts = {
     a: "텍스트 위주의 일방적인 소식 전달에서 벗어나 이용자와 친근하게 소통할 수 있도록, 워드마크 로고와 캐릭터를 브랜드 커뮤니케이션의 중심에 두었습니다. 로고는 두 줄로 쌓은 분홍 글자를 한 줄의 검정 소문자 워드마크로 바꿔, 앱 아이콘부터 광고 템플릿, 굿즈까지 어디서나 같은 형태로 쓰이게 했습니다. 캐릭터는 연필 스케치로 여러 포즈와 표정을 그린 뒤 초록 안경을 쓴 검은 고양이로 정리했고, 흑백에 초록 안경만 색으로 남겨 어떤 배경에서도 알아보기 쉽게 했습니다.",
     ae: "To move beyond one-way, text-based announcements and connect with users in a friendlier way, a wordmark and a character were placed at the center of the brand's communication. The stacked two-line pink logo became a single-line black lowercase wordmark that keeps the same form everywhere, from the app icon to ad templates and merchandise. The character was developed from pencil sketches of various poses and expressions into a black cat with green glasses; keeping only the glasses in color makes it easy to recognize on any background.",
   },
-  "boonstyle-healthclub": {
-    o: "BOON STYLE은 여성 의류 편집숍, Health Club은 건강한 식습관을 생활 커뮤니티로 넓히려는 샐러드 브랜드입니다. 두 브랜드 모두 정체성을 새로 세우는 작업으로, 로고와 함께 명함, 매장, 패키지 등 브랜드 적용물을 디자인했습니다. BOON STYLE은 명함·레터헤드부터 매장 차양, 윈도 그래픽, 쇼룸까지 적용됐습니다.",
-    oe: "BOON STYLE is a women's fashion select shop, and Health Club is a salad brand aiming to grow healthy eating into an everyday community. Both projects built a new brand identity, and I designed the logos along with applications such as business cards, stores and packaging. BOON STYLE's identity was applied to business cards, letterhead, store awnings, window graphics and the showroom.",
-    a: "BOON STYLE은 필기체 대문자 B를 심볼로 쓰고, 자간을 넓힌 가는 대문자 워드마크를 함께 써서 우아하면서도 현대적인 인상을 주었습니다. 색은 아이보리와 차콜 두 가지로 제한해 명함부터 매장 차양, 윈도까지 옷이 돋보이는 차분한 분위기를 이어 갔습니다. Health Club은 샐러드 볼을 떠올리게 하는 원형 로고에 청록 중심의 여러 초록과 오프화이트를 조합해, 흔한 단색 초록 건강 브랜드와 다르게 보이도록 했습니다. 컵, 메뉴판, 패키지, 배너에도 같은 로고와 색 체계를 적용했습니다.",
-    ae: "For BOON STYLE, a script capital B serves as the symbol, paired with a light, widely spaced capital wordmark for an elegant yet modern impression. The palette is limited to ivory and charcoal, carrying a calm, clothes-first mood from business cards to awnings and windows. For Health Club, a circular logo that recalls a salad bowl is combined with teal-led greens and off-white, setting it apart from typical single-green health brands. The same logo and color system extend to cups, menus, packaging and banners.",
+  "boons": {
+    o: "BOON STYLE은 여성 의류 편집숍입니다. 브랜드 정체성을 새로 세우는 작업으로, 로고와 함께 명함, 매장 등 브랜드 적용물을 디자인했습니다. BOON STYLE은 명함·레터헤드부터 매장 차양, 윈도 그래픽, 쇼룸까지 적용됐습니다.",
+    oe: "BOON STYLE is a women's fashion select shop. The project built a new brand identity, and I designed the logo along with applications such as business cards and the store. BOON STYLE's identity was applied to business cards, letterhead, store awnings, window graphics and the showroom.",
+    a: "BOON STYLE은 필기체 대문자 B를 심볼로 쓰고, 자간을 넓힌 가는 대문자 워드마크를 함께 써서 우아하면서도 현대적인 인상을 주었습니다. 색은 아이보리와 차콜 두 가지로 제한해 명함부터 매장 차양, 윈도까지 옷이 돋보이는 차분한 분위기를 이어 갔습니다.",
+    ae: "For BOON STYLE, a script capital B serves as the symbol, paired with a light, widely spaced capital wordmark for an elegant yet modern impression. The palette is limited to ivory and charcoal, carrying a calm, clothes-first mood from business cards to awnings and windows.",
+  },
+  "health-club": {
+    o: "Health Club은 건강한 식습관을 생활 커뮤니티로 넓히려는 샐러드 브랜드입니다. 브랜드 정체성을 새로 세우는 작업으로, 로고와 함께 패키지 등 브랜드 적용물을 디자인했습니다.",
+    oe: "Health Club is a salad brand aiming to grow healthy eating into an everyday community. The project built a new brand identity, and I designed the logo along with applications such as packaging.",
+    a: "Health Club은 샐러드 볼을 떠올리게 하는 원형 로고에 청록 중심의 여러 초록과 오프화이트를 조합해, 흔한 단색 초록 건강 브랜드와 다르게 보이도록 했습니다. 컵, 메뉴판, 패키지, 배너에도 같은 로고와 색 체계를 적용했습니다.",
+    ae: "For Health Club, a circular logo that recalls a salad bowl is combined with teal-led greens and off-white, setting it apart from typical single-green health brands. The same logo and color system extend to cups, menus, packaging and banners.",
   },
   "noom": {
     o: "눔코치는 미국에서 시작된 모바일 1:1 헬스케어 코칭 서비스입니다. 눔코리아 브랜드마케팅팀에서 이 서비스를 국내에 알리고 가입으로 이어지도록, 웹사이트 구축과 광고·세일즈 웹페이지·뉴스레터 디자인을 총괄했습니다. 2016년 눔코치 반응형 웹사이트를 열었고, 국민건강보험공단, AIA, 메리츠화재, 삼성헬스, 현대백화점 등 협력사 프로모션 광고도 맡았습니다.",
@@ -177,6 +183,7 @@ const base = [
     slug: 'tappytoon',
     date: '2019.01',
     title: 'TappyToon Brand Renewal',
+    client: 'Contents First',
     field: 'Branding',
     years: '2018–2019',
     org: '콘텐츠퍼스트',
@@ -199,19 +206,35 @@ const base = [
     ],
   },
   {
-    slug: 'boonstyle-healthclub',
+    slug: 'boons',
     date: '2018.05',
-    title: 'Branding - BOONS · Health Club',
+    title: 'BOONS',
+    client: 'Boon Style',
     field: 'Branding',
-    years: '',
+    years: '2018',
     org: '',
     position: '로고와 브랜드 적용물 디자인',
-    summary: '여성 의류 편집숍과 샐러드 브랜드에, 로고부터 매장까지 이어지는 인상을 새로 정했습니다.',
+    summary: '여성 의류 편집숍에, 로고부터 매장까지 이어지는 인상을 새로 정했습니다.',
     role: ['로고와 브랜드 적용물을 디자인했습니다.'],
     shots: [
       {
         img: ['boonstyle', 1410, 1210],
       },
+    ],
+    reasons: [],
+  },
+  {
+    slug: 'health-club',
+    date: '2018.05',
+    title: 'Health Club',
+    client: 'HG Initiative',
+    field: 'Branding',
+    years: '2018',
+    org: '',
+    position: '로고와 브랜드 적용물 디자인',
+    summary: '샐러드 브랜드에, 로고부터 패키지까지 이어지는 인상을 새로 정했습니다.',
+    role: ['로고와 브랜드 적용물을 디자인했습니다.'],
+    shots: [
       {
         img: ['healthclub', 1415, 1315],
       },
@@ -222,8 +245,9 @@ const base = [
     slug: 'ecopro-report',
     date: '2026.06',
     title: 'EcoPro 지속가능경영보고서',
+    client: 'Eco Pro Group',
     field: 'Editorial Design',
-    years: '2025–2026',
+    years: '2026',
     org: '얼스',
     position: '디자인 PM',
     summary: '해마다 이어 쓸 수 있는 표지 콘셉트와, 긴 보고서를 쉽게 읽게 하는 편집 기준을 세웠습니다.',
@@ -243,6 +267,7 @@ const base = [
     slug: 'noom',
     date: '2017.12',
     title: 'NOOM',
+    client: 'Noom Korea',
     field: 'UI/UX',
     years: '2015–2018',
     org: '눔코리아 브랜드마케팅팀',
@@ -266,7 +291,8 @@ const base = [
   {
     slug: 'shinhan-secret',
     date: '2012.07',
-    title: '신한카드 - 신한시크릿',
+    title: '신한시크릿',
+    client: 'Shinhan Card',
     field: 'UI/UX',
     years: '2012',
     org: '맥시멈커뮤니케이션',
@@ -282,6 +308,7 @@ const base = [
     slug: 'sns',
     date: '2014.08',
     title: 'Social Media AD',
+    client: 'Hanwha 63 City',
     field: 'Marketing Contents Design',
     years: '2014',
     org: '아이피지덱스트라코리아',
@@ -297,6 +324,7 @@ const base = [
     slug: 'gs-eps',
     date: '2013.07',
     title: 'GS EPS',
+    client: 'GS EPS',
     field: 'UI/UX',
     years: '2012–2013',
     org: '아이소바코리아',
@@ -310,12 +338,16 @@ const base = [
   },
 ];
 
+// EcoPro 2025년 작업: 2026년 작업과 같은 글·이미지를 씁니다 (따로 준비되면 textKey와 shots만 바꾸면 됩니다)
+base.push({ ...base.find((p) => p.slug === 'ecopro-report'), slug: 'ecopro-report-2025', date: '2025.04', years: '2025', textKey: 'ecopro-report' });
+
 
 // 삼성전자 상세페이지: 기간별로 3개로 나눴습니다 (글은 기존 묶음 페이지에서 그대로 가져옴)
   '스마트폰, 태블릿, 냉장고, 모니터의 복잡한 기능과 서비스 보장 내용을 온라인 매장에서 소비자가 한눈에 이해하게 해야 했습니다.';
 const samsungOwn = '직접 한 일: 초기 제안서 작성, 초기 스케치와 시안 제작. 이후 최종 비주얼까지 방향을 이끌었습니다.';
 const samsungBase = {
   field: 'PDP Visual Directing',
+  client: 'Samsung Electronics',
   summary: '복잡한 제품 기능과 서비스 보장 내용을 온라인 매장에서 한눈에 이해하게 했습니다.',
   reasons: [],
 };
@@ -369,25 +401,27 @@ const classicBase = {
   reasons: [],
 };
 const lost = ['classic', 1540, 1290];
+const R = 'Ensemble De Rosemarié';
 const classic = [
-  ['jiyoung-imagination', '2026.11', '박지영 독주회 - Imagination', ['imagination', 1000, 1414]],
-  ['rosemarie-les-voyageurs', '2026.05', 'Ensemble de Rosemarié – Les Voyageurs', ['voyageurs', 1600, 2262]],
-  ['rosemarie-wild-forest', '2025.06', 'Ensemble de Rosemarié – Wild Forest meets the deep Blue Sea', ['wildforest', 1252, 1781]],
-  ['rosemarie-sur-la-musique', '2024.06', 'Ensemble de Rosemarié – Sur la Musique', ['surlamusique', 1246, 1740]],
-  ['rosemarie-les-jardins', '2023.06', 'Ensemble de Rosemarié – Les Jardins de Musiques', ['jardins', 1202, 1696]],
-  ['kwon-yoan-recital', '2023.01', '권요안 피아노 독주회 - 추억, 기억의 조각들', lost, true],
-  ['rosemarie-les-quatre-coeurs', '2022.10', 'Ensemble de Rosemarié – Les Quatre Coeurs', ['quatrecoeurs', 1246, 1755]],
-  ['rosemarie-le-quatre-de-verts', '2022.06', 'Ensemble de Rosemarié – Le Quatre de Vents', ['quatredeverts', 1252, 1781]],
-  ['jiyoung-falling-in-love', '2021.11', '박지영 독주회 - Falling in love', ['fallinginlove', 1600, 2257]],
-  ['rosemarie-enchante', '2016.07', 'Ensemble de Rosemarié – enchanté', ['enchante', 1063, 1447], true],
-  ['rosemarie-violin-duo-2015', '2015.10', 'Ensemble de Rosemarié – 로즈마리 바이올린 두오 리사이틀', ['rosemarie2015', 1118, 1512], true],
-  ['duo-aritta', '2011.07', '정희진·강소연 - Duo Aritta', lost, true],
-  ['communion-album', '2010.12', '배장흠 · 허희정 - COMMUNION', lost, true],
-].map(([slug, date, title, img, noSource, more = []]) => ({
+  ['jiyoung-imagination', '2026.11', '박지영 독주회 - Imagination', ['imagination', 1000, 1414], false, [], 'Violinist Jiyoung Park'],
+  ['rosemarie-les-voyageurs', '2026.05', '앙상블 드 로즈마리 - Les Voyageurs', ['voyageurs', 1600, 2262], false, [], R],
+  ['rosemarie-wild-forest', '2025.06', '앙상블 드 로즈마리 - Wild Forest meets the deep Blue Sea', ['wildforest', 1252, 1781], false, [], R],
+  ['rosemarie-sur-la-musique', '2024.06', '앙상블 드 로즈마리 - Sur la Musique', ['surlamusique', 1246, 1740], false, [], R],
+  ['rosemarie-les-jardins', '2023.06', '앙상블 드 로즈마리 - Les Jardins de Musiques', ['jardins', 1202, 1696], false, [], R],
+  ['kwon-yoan-recital', '2023.01', '권요안 독주회 - 추억, 기억의 조각들', lost, true, [], 'Pianist Yoahn Kwon'],
+  ['rosemarie-les-quatre-coeurs', '2022.10', '앙상블 드 로즈마리 - Les Quatre Coeurs', ['quatrecoeurs', 1246, 1755], false, [], R],
+  ['rosemarie-le-quatre-de-verts', '2022.06', '앙상블 드 로즈마리 - Le Quatre de Vents', ['quatredeverts', 1252, 1781], false, [], R],
+  ['jiyoung-falling-in-love', '2021.11', '박지영 독주회 - Falling in love', ['fallinginlove', 1600, 2257], false, [], 'Violinist Jiyoung Park'],
+  ['rosemarie-enchante', '2016.07', '앙상블 드 로즈마리 - enchanté', ['enchante', 1063, 1447], true, [], R],
+  ['rosemarie-violin-duo-2015', '2015.10', '앙상블 드 로즈마리 - Rosemarie Violin Duo Recital', ['rosemarie2015', 1118, 1512], true, [], R],
+  ['duo-aritta', '2011.07', '정희진•강소연 - Duo Aritta', lost, true, [], 'Pianist Soyeon Kang, Heejin Jeong'],
+  ['communion-album', '2010.12', '배장흠 허희정 - COMMUNION', lost, true, [], 'St. Pauls Media'],
+].map(([slug, date, title, img, noSource, more = [], client]) => ({
   ...classicBase,
   slug,
   date,
   title,
+  client,
   years: date.slice(0, 4),
   role: noSource ? [...classicBase.role, '원본 파일은 유실됐고, 남은 이미지만 싣습니다.'] : classicBase.role,
   shots: [{ img }, ...more.map((m) => ({ img: m }))],
@@ -397,14 +431,15 @@ const classic = [
 const othersImg = ['others', 1890, 1375];
 const othersBase = { field: 'Branding', org: '', position: '', reasons: [], role: [] };
 const others = [
-  ['my-noodle', '2011.01', 'Branding - My Noodle', 'MY Noodle(이태원 퓨전 식당) 타이포그래피 로고'],
-  ['tok-show', '2010.12', '오종철의 TOK쇼', '스크린 이미지, 배너, 인쇄물 등 홍보 디자인'],
-  ['cafe-0559', '2009.07', 'Cafe 05:59', '통유리를 고객 후기 게시판으로 써 지나가는 사람을 매장으로 끌었습니다.'],
-].map(([slug, date, title, text]) => ({
+  ['my-noodle', '2011.01', 'Branding - My Noodle', 'MY Noodle(이태원 퓨전 식당) 타이포그래피 로고', 'Tony Hong'],
+  ['tok-show', '2010.12', '오종철의 TOK쇼', '스크린 이미지, 배너, 인쇄물 등 홍보 디자인', 'Eight Springs Co., Ltd.'],
+  ['cafe-0559', '2009.07', 'Cafe 05:59', '통유리를 고객 후기 게시판으로 써 지나가는 사람을 매장으로 끌었습니다.', 'Cafe 05:59'],
+].map(([slug, date, title, text, client]) => ({
   ...othersBase,
   slug,
   date,
   title,
+  client,
   years: date.slice(0, 4),
   summary: text,
   shots: [{ img: othersImg }],
@@ -415,4 +450,4 @@ const order = (p) => Number(p.date.replace('.', ''));
 export const projects = [...samsung, ...base, ...classic, ...others]
   .map((p, i) => ({ p, i }))
   .sort((a, b) => order(b.p) - order(a.p) || a.i - b.i)
-  .map(({ p }) => ({ ...p, text: texts[p.slug] || {} }));
+  .map(({ p }) => ({ ...p, text: texts[p.textKey || p.slug] || {} }));
