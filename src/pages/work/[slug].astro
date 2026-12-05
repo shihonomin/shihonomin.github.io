@@ -70,8 +70,23 @@ const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테�
     clearTimeout(timer);
     timer = setTimeout(() => toast.classList.remove('on'), 1400);
   };
-  addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+  // 화면 양끝 24px에서 시작한 밀기는 무시합니다 (iPhone Safari의 뒤로/앞으로 가기 제스처와 겹치지 않게)
+  const EDGE = 24;
+  let on = false;
+  addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    on = e.touches.length === 1 && t.clientX > EDGE && t.clientX < innerWidth - EDGE;
+    x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+  }, { passive: true });
+  // 손가락이 가로로 움직이는 동안에는 화면이 좌우로 밀리지 않게 막습니다 (세로 스크롤과 확대는 그대로)
+  addEventListener('touchmove', (e) => {
+    if (!on || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) e.preventDefault();
+  }, { passive: false });
   addEventListener('touchend', (e) => {
+    if (!on) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - x0, dy = t.clientY - y0;
     if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 800) return;
