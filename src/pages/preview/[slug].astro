@@ -171,12 +171,12 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   .gallery img { width: 100%; height: auto; display: block; }
   @media (min-width: 600px) {
     .gallery { gap: clamp(24px, 4vw, 64px); }
-    .g-l { width: 75%; justify-self: start; }
-    .g-r { width: 60%; justify-self: end; }
-    .g-f { width: 100%; }
-    .g-l.g-tall { width: 45%; }
-    .g-r.g-tall { width: 38%; }
-    .g-f.g-tall { width: 50%; justify-self: center; }
+    .gallery img.g-l { width: 75%; justify-self: start; }
+    .gallery img.g-r { width: 60%; justify-self: end; }
+    .gallery img.g-f { width: 100%; }
+    .gallery img.g-l.g-tall { width: 45%; }
+    .gallery img.g-r.g-tall { width: 38%; }
+    .gallery img.g-f.g-tall { width: 50%; justify-self: center; }
   }
   /* 정보 줄: 항목마다 앞에 · */
   .meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
