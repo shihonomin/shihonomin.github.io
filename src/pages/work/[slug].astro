@@ -38,7 +38,7 @@ const meta = [p.org, p.years, p.field].filter(Boolean);
       {sections.map(([k, v]) => (
         <section class="row">
           <h2 class="label">{k}</h2>
-          <p class="txt">{v}</p>
+          <div class="txt">{v.split(/\n\s*\n/).map((t) => <p>{t}</p>)}</div>
         </section>
       ))}
     </div>
@@ -107,6 +107,7 @@ const meta = [p.org, p.years, p.field].filter(Boolean);
   .row { padding: 32px 0; border-top: 1px solid var(--line); }
   .row h2 { font-size: var(--fs-label); margin-bottom: 12px; }
   .txt { max-width: 48em; font-size: calc(1.125rem * var(--k)); line-height: 1.8; }
+  .txt p + p { margin-top: 1em; } /* 문단 사이 간격 */
 
   /* 맨 아래: 왼쪽 NEXT, 오른쪽 끝 PREV. 위에 전체 폭 선 */
   .pager { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: clamp(80px, 10vw, 160px); padding-bottom: clamp(65px, 8.1vw, 126px); }
