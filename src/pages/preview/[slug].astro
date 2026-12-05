@@ -162,7 +162,7 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
 
 
   /* 무드 영역: 첫 이미지를 가득 채우고 어둡게, 가운데 흰색 제목 (높이 절반: 태블릿·PC 42:9, 휴대폰 32:9, 최대 화면 높이의 22.5%) */
-  .hero { position: relative; max-width: calc(min(100vw, var(--max)) - 2 * var(--side)); margin: 0 auto; aspect-ratio: 42 / 9; max-height: 22.5vh; max-height: 22.5svh; width: 100%; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; padding: 0 var(--side); }
+  .hero { position: relative; max-width: calc(min(100%, var(--max)) - 2 * var(--side)); margin: 0 auto; aspect-ratio: 42 / 9; max-height: 22.5vh; max-height: 22.5svh; width: 100%; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; padding: 0 var(--side); }
   /* 무드 영역 폭 = 아래 이미지 폭 (화면 전체가 아님) → 확대가 덜 됨 */
   .hero::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
   .hero h1 { position: relative; color: #fff; font-weight: 300; font-size: clamp(1.5rem, 3.4vw, 3rem); letter-spacing: -0.02em; line-height: 1.25; text-align: center; max-width: 20em; }
