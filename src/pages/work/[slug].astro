@@ -23,6 +23,8 @@ const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테�
 const COUNT = 5;
 const slides = Array.from({ length: Math.max(COUNT, p.shots.length) }, (_, i) => p.shots[i % p.shots.length]);
 const src = (name, size) => `${base}/img/${name}-${size}.webp`;
+// 캐러셀 높이 기준: 가장 세로로 긴 이미지의 비율 (그 이미지가 화면 폭에 꽉 차는 높이)
+const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
 ---
 <Base title={p.title} description={p.summary}>
   <article class="detail">
@@ -30,7 +32,7 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
       <h1>{p.title}</h1>
     </header>
 
-    <section class="carousel" aria-roledescription="carousel" aria-label={`${p.title} 이미지`}>
+    <section class="carousel" aria-roledescription="carousel" aria-label={`${p.title} 이미지`} style={`--r:${rMin.toFixed(4)}`}>
       <div class="track" tabindex="0">
         {slides.map((s, i) => {
           const [n, w, h] = s.img;
@@ -216,18 +218,19 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
   .p-head { padding-top: 32px; padding-bottom: 16px; } /* 제목을 맨 위로, 이미지와 간격 16px */
   .p-head h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
 
-  /* 캐러셀: 회색 틀 없이 이미지만. 이미지마다 자기 비율 그대로(세로형·가로형 섞여도 줄이지 않음)
-     높이 = min(최대 높이, 화면 폭 ÷ 이미지 비율) → 세로형은 최대 높이까지, 가로형은 화면 폭에 꽉 차게
-     휴대폰: 최대 높이 = 화면 높이의 70% / 컴퓨터: 화면 높이 - 220px(최대 820px), 옆 이미지가 살짝 보임 */
+  /* 캐러셀: 회색 틀 없이 이미지만. 모든 이미지를 같은 높이로 맞추고 가로는 각자 비율대로
+     (가로형은 화면보다 넓어질 수 있음 → 밀어서 나머지를 봄)
+     높이 = min(최대 높이, 화면 폭 ÷ 가장 세로로 긴 이미지의 비율)
+     휴대폰: 최대 높이 = 화면 높이의 70% / 컴퓨터: 화면 높이 - 220px(최대 820px) */
   .carousel { --pad: max(var(--side), calc((100vw - var(--max)) / 2 + var(--side)));
     --cw: calc(100vw - 2 * var(--side));
-    --H: 70vh; --H: 70svh; }
-  .track { position: relative; display: flex; align-items: center; gap: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); padding: 0 var(--pad); scrollbar-width: none; touch-action: pan-x pan-y pinch-zoom; }
+    --H: min(70vh, calc(var(--cw) / var(--r))); --H: min(70svh, calc(var(--cw) / var(--r))); }
+  .track { position: relative; display: flex; gap: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); padding: 0 var(--pad); scrollbar-width: none; touch-action: pan-x pan-y pinch-zoom; }
   .track::-webkit-scrollbar { display: none; }
   @media (hover: hover) and (pointer: fine) { .track { cursor: grab; } }
   .track:global(.dragging) { cursor: grabbing; scroll-snap-type: none; }
   .track:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-  .slide { flex: 0 0 auto; margin: 0; height: min(var(--H), calc(var(--cw) / var(--sr))); aspect-ratio: var(--sr); scroll-snap-align: start; }
+  .slide { flex: 0 0 auto; margin: 0; height: var(--H); aspect-ratio: var(--sr); scroll-snap-align: start; }
   .slide img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-select: none; }
   .c-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 8px; }
   .c-ctrl { display: flex; align-items: center; flex: none; }
@@ -238,7 +241,7 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
   .c-next { margin-right: -12px; }
   @media (min-width: 900px) {
     /* 첫 화면에서 제목·이미지·번호 줄이 하단 바에 가리지 않는 최대 높이 */
-    .carousel { --cw: calc(min(100vw, var(--max)) - 2 * var(--side)); --H: min(calc(100vh - 220px), 820px); --H: min(calc(100svh - 220px), 820px); }
+    .carousel { --cw: calc(min(100vw, var(--max)) - 2 * var(--side)); --H: min(calc(100vh - 220px), 820px, calc(var(--cw) / var(--r))); --H: min(calc(100svh - 220px), 820px, calc(var(--cw) / var(--r))); }
   }
 
   /* 정보 줄: 항목마다 앞에 · */
