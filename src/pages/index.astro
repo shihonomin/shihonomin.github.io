@@ -86,12 +86,14 @@ const career = [
 
   .row-info { grid-template-columns: 7rem minmax(0, 1fr); }
   .info { line-height: 1.6; }
-  .info strong { font-weight: 600; }
-  .desc { display: block; font-size: 0.9375rem; color: var(--gray1); }
+  /* 경력: 회사명·업무 모두 굵기·밝기·크기 한 단계 낮춤 */
+  .info { font-size: 0.9375rem; }
+  .info strong { font-weight: 500; color: var(--gray1); }
+  .desc { display: block; font-size: 0.875rem; font-weight: 300; color: var(--gray2); }
 
   .contact { padding-top: 0; }
   /* 연락처 문장: 이름과 같은 글꼴, 문장은 UPDATED와 같은 회색, email은 이름과 같은 색 + 밑줄 */
-  .contact-line { color: var(--muted); }
+  .contact-line { color: var(--muted); font-size: calc(var(--fs-label) * 0.8); }
   .contact-line .link { color: var(--ink); text-decoration-color: currentColor; }
   .contact-line .link:hover { color: var(--muted); }
 
