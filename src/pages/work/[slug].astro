@@ -172,7 +172,7 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
   .p-head h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
 
   /* 캐러셀: 회색 틀 없이 이미지만. 높이는 화면에 맞춰 자동
-     휴대폰: 화면 폭에 꽉 차게(최대 화면 높이의 70%) / 컴퓨터: 화면 높이의 72%(최대 820px), 옆 이미지가 살짝 보임 */
+     휴대폰: 화면 폭에 꽉 차게(최대 화면 높이의 70%) / 컴퓨터: 첫 화면에 다 보이는 높이(최대 820px), 옆 이미지가 살짝 보임 */
   .carousel { --pad: max(var(--side), calc((100vw - var(--max)) / 2 + var(--side)));
     --h: min(70vh, calc((100vw - 2 * var(--side)) / var(--r)));
     --h: min(70svh, calc((100vw - 2 * var(--side)) / var(--r))); }
@@ -189,8 +189,9 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
   .c-count { min-width: 4.5em; text-align: center; color: var(--muted); font-size: var(--fs-label); }
   .c-next { margin-right: -12px; }
   @media (min-width: 900px) {
-    .carousel { --h: min(72vh, 820px, calc((min(100vw, var(--max)) - 2 * var(--side)) / var(--r)));
-      --h: min(72svh, 820px, calc((min(100vw, var(--max)) - 2 * var(--side)) / var(--r))); }
+    /* 첫 화면에서 제목·이미지·번호 줄이 하단 바에 가리지 않는 높이 (화면 높이 - 360px, 최대 820px) */
+    .carousel { --h: min(calc(100vh - 360px), 820px, calc((min(100vw, var(--max)) - 2 * var(--side)) / var(--r)));
+      --h: min(calc(100svh - 360px), 820px, calc((min(100vw, var(--max)) - 2 * var(--side)) / var(--r))); }
   }
 
   /* 정보 줄: 항목마다 앞에 · */
