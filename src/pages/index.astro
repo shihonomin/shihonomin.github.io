@@ -56,7 +56,10 @@ const rows = projects.map((p, i) => {
   .year, .date { color: var(--muted); white-space: nowrap; }
   .date { font-size: calc(var(--fs-label) * 0.85); } /* 월 표시 85% */
   .title { line-height: 1.5; }
-  .title:hover { color: var(--muted); }
+  /* 줄 전체를 눌러도 이동 */
+  .list .row { position: relative; }
+  .title::after { content: ''; position: absolute; inset: 0; }
+  .list .row:hover .title { color: var(--muted); }
 
 
   /* 연락처 문장: 이름과 같은 글꼴, 문장은 UPDATED와 같은 회색, email은 이름과 같은 색 + 밑줄 */

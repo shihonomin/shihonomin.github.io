@@ -4,7 +4,6 @@
 // Objective·Approach는 한 열: 작은 제목(라벨) 아래에 글
 // 글은 모두 src/data/projects.js 에서 가져옵니다.
 import Base from '../../layouts/Base.astro';
-import Pic from '../../components/Pic.astro';
 import { projects } from '../../data/projects.js';
 
 export function getStaticPaths() {
@@ -20,6 +19,11 @@ const t = p.text;
 const paras = (v) => (v ? v.split(/\n\s*\n/) : []);
 const sections = [['Objective', t.o, t.oe], ['Approach', t.a, t.ae]].filter(([, ko, en]) => ko || en);
 const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테고리
+// 캐러셀: 지금은 있는 이미지를 반복해 5장으로 채웁니다 (새 이미지를 shots에 넣으면 그 순서대로 나옵니다)
+const COUNT = 5;
+const slides = Array.from({ length: Math.max(COUNT, p.shots.length) }, (_, i) => p.shots[i % p.shots.length]);
+const [, w0, h0] = p.shots[0].img;
+const src = (name, size) => `${base}/img/${name}-${size}.webp`;
 ---
 <Base title={p.title} description={p.summary}>
   <article class="detail">
@@ -27,14 +31,26 @@ const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테�
       <h1>{p.title}</h1>
     </header>
 
-    <div class="p-images wrap">
-      {p.shots.map((s, i) => (
-        <figure class="p-img">
-          <Pic img={s.img} alt={`${p.title} 이미지 ${i + 1}`} sizes="(min-width: 1440px) 1312px, 92vw" eager={i === 0} ar="16 / 10" />
-        </figure>
-      ))}
-      {meta.length > 0 && <ul class="meta">{meta.map((m) => <li>{m}</li>)}</ul>}
-    </div>
+    <section class="carousel" aria-roledescription="carousel" aria-label={`${p.title} 이미지`} style={`--r:${(w0 / h0).toFixed(4)}`}>
+      <div class="track" tabindex="0">
+        {slides.map((s, i) => {
+          const [n, w, h] = s.img;
+          return (
+            <figure class="slide" aria-label={`${i + 1} / ${slides.length}`}>
+              <img src={src(n, 1600)} srcset={`${src(n, 800)} ${Math.min(w, 800)}w, ${src(n, 1600)} ${Math.min(w, 1600)}w`} sizes="(min-width: 900px) 60vw, 92vw" width={w} height={h} alt={`${p.title} 이미지 ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+            </figure>
+          );
+        })}
+      </div>
+      <div class="c-bar wrap">
+        {meta.length > 0 ? <ul class="meta">{meta.map((m) => <li>{m}</li>)}</ul> : <span></span>}
+        <div class="c-ctrl">
+          <button type="button" class="c-btn c-prev" aria-label="이전 이미지">←</button>
+          <span class="c-count mono" aria-live="polite">1 / {slides.length}</span>
+          <button type="button" class="c-btn c-next" aria-label="다음 이미지">→</button>
+        </div>
+      </div>
+    </section>
 
     <div class="p-body wrap">
       {sections.map(([k, ko, en]) => (
@@ -48,10 +64,12 @@ const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테�
       ))}
     </div>
 
-    <nav class="pager wrap" aria-label="다른 작업으로 이동">
-      <span class="pager-slot pager-l">{next && <a href={`${base}/work/${next.slug}/`}>NEXT →</a>}</span>
-      <span class="pager-slot pager-c"><a href={`${base}/`}>INDEX</a></span>
-      <span class="pager-slot pager-r">{prev && <a href={`${base}/work/${prev.slug}/`}>← PREV</a>}</span>
+    <nav class="pager" aria-label="다른 작업으로 이동">
+      <div class="pager-in wrap">
+        <span class="pager-slot pager-l">{next && <a href={`${base}/work/${next.slug}/`}>NEXT →</a>}</span>
+        <span class="pager-slot pager-c"><a href={`${base}/`}>INDEX</a></span>
+        <span class="pager-slot pager-r">{prev && <a href={`${base}/work/${prev.slug}/`}>← PREV</a>}</span>
+      </div>
     </nav>
     <div class="swipe" data-prev={prev ? `${base}/work/${prev.slug}/` : ''} data-next={next ? `${base}/work/${next.slug}/` : ''} hidden></div>
     <p class="toast" role="status" aria-live="polite"></p>
@@ -75,7 +93,7 @@ const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테�
   let on = false;
   addEventListener('touchstart', (e) => {
     const t = e.touches[0];
-    on = e.touches.length === 1 && t.clientX > EDGE && t.clientX < innerWidth - EDGE;
+    on = e.touches.length === 1 && t.clientX > EDGE && t.clientX < innerWidth - EDGE && !e.target.closest('.carousel'); // 캐러셀 안에서는 이미지만 넘김
     x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
   }, { passive: true });
   // 손가락이 가로로 움직이는 동안에는 화면이 좌우로 밀리지 않게 막습니다 (세로 스크롤과 확대는 그대로)
@@ -93,6 +111,45 @@ const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테�
     const url = dx < 0 ? nav.dataset.next : nav.dataset.prev;
     if (url) location.href = url;
     else show(dx < 0 ? '마지막 작업입니다' : '첫 번째 작업입니다');
+  }, { passive: true });
+
+  // 캐러셀: 손가락·트랙패드로 넘기거나 ← → 버튼으로 이동, 번호(1 / 5) 표시
+  const track = document.querySelector('.track');
+  const items = [...document.querySelectorAll('.slide')];
+  const count = document.querySelector('.c-count');
+  const bPrev = document.querySelector('.c-prev');
+  const bNext = document.querySelector('.c-next');
+  const padL = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  const current = () => {
+    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) return items.length - 1;
+    let best = 0, d = Infinity;
+    items.forEach((el, i) => { const x = Math.abs(el.offsetLeft - padL() - track.scrollLeft); if (x < d) { d = x; best = i; } });
+    return best;
+  };
+  const update = () => {
+    const i = current();
+    count.textContent = `${i + 1} / ${items.length}`;
+    bPrev.disabled = track.scrollLeft <= 2;
+    bNext.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+  };
+  const go = (i) => { const el = items[Math.max(0, Math.min(items.length - 1, i))]; track.scrollTo({ left: el.offsetLeft - padL(), behavior: 'smooth' }); };
+  bPrev.addEventListener('click', () => go(current() - 1));
+  bNext.addEventListener('click', () => go(current() + 1));
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); } });
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  // 하단 바: 처음엔 보이고, 내리면 숨고, 올리면 나타남 (맨 아래에 닿으면 다시 보임)
+  const bar = document.querySelector('.pager');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    const atEnd = innerHeight + y >= document.documentElement.scrollHeight - 4;
+    if (atEnd || y < 40) bar.classList.remove('hide');
+    else if (y > lastY + 6) bar.classList.add('hide');
+    else if (y < lastY - 6) bar.classList.remove('hide');
+    if (Math.abs(y - lastY) > 6) lastY = y;
   }, { passive: true });
 </script>
 
@@ -114,12 +171,30 @@ const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테�
   .p-head { padding-top: clamp(40px, 6vw, 80px); padding-bottom: 48px; }
   .p-head h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
 
-  /* 이미지: 위에서부터 차례로 */
-  .p-images { display: grid; gap: var(--gutter); }
-  .p-img { margin: 0; }
+  /* 캐러셀: 회색 틀 없이 이미지만. 높이는 화면에 맞춰 자동
+     휴대폰: 화면 폭에 꽉 차게(최대 화면 높이의 70%) / 컴퓨터: 화면 높이의 72%(최대 820px), 옆 이미지가 살짝 보임 */
+  .carousel { --pad: max(var(--side), calc((100vw - var(--max)) / 2 + var(--side)));
+    --h: min(70vh, calc((100vw - 2 * var(--side)) / var(--r)));
+    --h: min(70svh, calc((100vw - 2 * var(--side)) / var(--r))); }
+  .track { position: relative; display: flex; gap: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); padding: 0 var(--pad); scrollbar-width: none; touch-action: pan-x pan-y pinch-zoom; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .slide { flex: 0 0 auto; margin: 0; height: var(--h); scroll-snap-align: start; }
+  .slide img { display: block; height: 100%; width: auto; max-width: calc(100vw - 2 * var(--side)); object-fit: contain; user-select: none; -webkit-user-select: none; }
+  .c-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 8px; }
+  .c-ctrl { display: flex; align-items: center; flex: none; }
+  .c-btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; padding: 0; background: none; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
+  .c-btn:disabled { opacity: 0.3; cursor: default; }
+  .c-btn:not(:disabled):hover { color: var(--hover); }
+  .c-count { min-width: 4.5em; text-align: center; color: var(--muted); font-size: var(--fs-label); }
+  .c-next { margin-right: -12px; }
+  @media (min-width: 900px) {
+    .carousel { --h: min(72vh, 820px, calc((min(100vw, var(--max)) - 2 * var(--side)) / var(--r)));
+      --h: min(72svh, 820px, calc((min(100vw, var(--max)) - 2 * var(--side)) / var(--r))); }
+  }
 
   /* 정보 줄: 항목마다 앞에 · */
-  .meta { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
+  .meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
   .meta li { font-weight: 500; font-size: calc(0.9375rem * var(--k)); line-height: 1.5; }
   .meta li + li::before { content: '|'; opacity: 0.4; margin: 0 12px; } /* 항목 사이 구분선 */
 
@@ -131,22 +206,28 @@ const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테�
   .txt p + p { margin-top: 1em; } /* 문단 사이 간격 */
   .txt .en { opacity: 0.8; font-size: calc(1.125rem * var(--k) - 1pt); } /* 영문: 국문보다 80% 밝기, 1pt 작게 */
 
-  /* 맨 아래: 왼쪽 NEXT, 오른쪽 끝 PREV. 위에 전체 폭 선 */
-  /* 맨 아래: 왼쪽 NEXT →, 가운데 INDEX, 오른쪽 ← PREV
-     글자: 휴대폰 18px ~ 컴퓨터 24px. 누르는 영역은 높이 48px 이상(애플 권장 44px 이상), 서로 겹치지 않게 3칸으로 나눔 */
-  .pager { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 16px; align-items: center; margin-top: clamp(80px, 10vw, 160px); padding-bottom: clamp(65px, 8.1vw, 126px); }
-  .pager::before { content: ''; grid-column: 1 / -1; border-top: 1px solid var(--line-strong); margin-bottom: 12px; } /* 선: 다른 선과 같은 폭 */
+  /* 하단 떠 있는 바: 왼쪽 NEXT →, 가운데 INDEX, 오른쪽 ← PREV
+     글자 휴대폰 15px ~ 컴퓨터 18px, 누르는 높이 48px(컴퓨터 56px). 내리면 숨고 올리면 나타남 */
+  .detail { padding-bottom: 120px; } /* 마지막 글이 바에 가리지 않게 */
+  .pager { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+    background: var(--paper); background: color-mix(in srgb, var(--paper) 92%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
+    transition: transform 0.25s ease; }
+  .pager:global(.hide) { transform: translateY(100%); }
+  .pager-in { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 16px; align-items: center; }
   .pager-l { justify-self: start; }
   .pager-c { justify-self: center; }
   .pager-r { justify-self: end; }
-  .pager a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; font-size: clamp(1.125rem, 1.8vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+  .pager a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; font-size: clamp(0.9375rem, 1.25vw, 1.125rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
   .pager-l a { margin-left: -4px; }
   .pager-r a { margin-right: -4px; }
   .pager a:hover { color: var(--hover); }
+  @media (min-width: 900px) { .pager a { min-height: 56px; } }
+  @media (prefers-reduced-motion: reduce) { .pager { transition: none; } }
 
   /* 컴퓨터 화면: 제목 한 줄로 (넘치면 … 처리) */
   @media (min-width: 900px) {
     .p-head h1 { max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
-  @media (max-width: 599px) { .p-img :global(.mat) { --ar: 4 / 5 !important; } }
 </style>
