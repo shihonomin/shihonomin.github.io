@@ -14,7 +14,7 @@ const base = [
     slug: 'tappytoon',
     date: '2019.01',
     title: 'TappyToon Brand Renewal',
-    field: 'BI · ',
+    field: 'Branding',
     years: '2018–2019',
     org: '콘텐츠퍼스트',
     position: '디자이너',
@@ -46,7 +46,7 @@ const base = [
     slug: 'boonstyle-healthclub',
     date: '2018.05',
     title: 'BOON STYLE · Health Club 브랜딩',
-    field: 'BI · 브랜드 적용',
+    field: 'Branding',
     years: '',
     org: '프리랜서 클라이언트 작업',
     position: '로고와 브랜드 적용물 디자인',
@@ -72,7 +72,7 @@ const base = [
     slug: 'ecopro-report',
     date: '2026.06',
     title: '2차전지 핵심소재 기업 지속가능경영보고서',
-    field: '편집 · 디자인 PM',
+    field: 'Editorial Design',
     years: '2025–2026',
     org: '얼스 (프로젝트 계약)',
     position: '디자인 PM',
@@ -99,7 +99,7 @@ const base = [
     slug: 'noom',
     date: '2017.12',
     title: '눔코치 웹사이트와 광고',
-    field: 'UI/UX · 광고',
+    field: 'UI/UX',
     years: '2015–2018',
     org: '눔코리아 브랜드마케팅팀',
     position: '디자인 파트장 (과장)',
@@ -129,7 +129,7 @@ const base = [
     slug: 'shinhan-secret',
     date: '2012.07',
     title: "신한카드 '신한시크릿'",
-    field: '웹 운영 · 상세페이지',
+    field: 'UI/UX',
     years: '2012',
     org: '맥시멈커뮤니케이션 (정규직)',
     position: '디자인 팀장',
@@ -148,7 +148,7 @@ const base = [
     slug: 'sns',
     date: '2014.08',
     title: 'SNS 광고 — 필립스, 한화63시티 등',
-    field: '광고 그래픽',
+    field: 'Marketing Contents Design',
     years: '2014',
     org: '아이피지덱스트라코리아 (정규직)',
     position: '디자인 매니저',
@@ -166,7 +166,7 @@ const base = [
     slug: 'gs-eps',
     date: '2013.07',
     title: 'GS EPS 웹사이트와 홍보영상',
-    field: '웹 · 영상 디렉팅',
+    field: 'UI/UX',
     years: '2012–2013',
     org: '아이소바코리아 (계약직)',
     position: 'PL',
@@ -188,7 +188,7 @@ const samsungProblem =
   '스마트폰, 태블릿, 냉장고, 모니터의 복잡한 기능과 서비스 보장 내용을 온라인 매장에서 소비자가 한눈에 이해하게 해야 했습니다.';
 const samsungOwn = '직접 한 일: 초기 제안서 작성, 초기 스케치와 시안 제작. 이후 최종 비주얼까지 방향을 이끌었습니다.';
 const samsungBase = {
-  field: '비주얼 디렉팅',
+  field: 'PDP Visual Directing',
   summary: '복잡한 제품 기능과 서비스 보장 내용을 온라인 매장에서 한눈에 이해하게 했습니다.',
   problem: samsungProblem,
   process: '제안서와 콘셉트 스케치로 방향을 먼저 맞춘 뒤 최종 키 비주얼까지 이어 갔습니다.',
@@ -237,7 +237,7 @@ const samsung = [
 // 클래식 공연 포스터·앨범: 작업 하나당 페이지 하나. 글은 기존 묶음 페이지의 공통 글을 씁니다.
 // 원본이 없는 작업은 기존 묶음 이미지(classic)를 그대로 씁니다. 나중에 img만 바꾸면 됩니다.
 const classicBase = {
-  field: '편집 · 포스터',
+  field: 'Editorial Design',
   org: '프리랜서',
   position: '포스터·앨범 패키지 디자인',
   summary: '클래식 공연과 앨범의 서정적인 분위기를 한 장의 포스터와 패키지로 전했습니다.',
@@ -275,7 +275,7 @@ const classic = [
 
 // 기타 작업: 4개로 나눴습니다. 이미지는 기존 모음 이미지(others)를 같이 씁니다. 나중에 img만 바꾸면 됩니다.
 const othersImg = ['others', 1890, 1375];
-const othersBase = { field: '로고 · 인쇄물', org: '', position: '', process: '', result: '', reasons: [], role: [] };
+const othersBase = { field: 'Branding', org: '', position: '', process: '', result: '', reasons: [], role: [] };
 const others = [
   ['my-noodle', '2011.01', 'MY Noodle (이태원 퓨전 식당) 로고', 'MY Noodle(이태원 퓨전 식당) 타이포그래피 로고'],
   ['musician-cards', '2010.12', '바이올리니스트·피아니스트 명함', '남다른 명함을 원해 플라스틱 소재에 악기 심볼을 넣었습니다.'],
