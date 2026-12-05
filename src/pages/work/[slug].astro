@@ -1,4 +1,7 @@
 ---
+// 상세 페이지 구성 (위에서 아래 순서)
+// 제목 → 이미지 전부(위에서부터 차례로) → 정보 줄(· 소속 · 기간 · 카테고리) → Request / Role / Process / Result → NEXT · PREV
+// 글은 모두 src/data/projects.js 에서 가져옵니다.
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
 import { projects } from '../../data/projects.js';
@@ -17,23 +20,22 @@ const sections = [
   ['Process', p.process],
   ['Result', p.result],
 ].filter(([, v]) => (Array.isArray(v) ? v.length : v));
+const meta = [p.org, p.years, p.field].filter(Boolean);
 ---
 <Base title={p.title} description={p.summary}>
   <article class="detail">
     <header class="p-head wrap">
       <h1>{p.title}</h1>
-      <p class="lead">{p.summary}</p>
     </header>
 
-    <figure class="p-cover wrap">
-      <Pic img={p.shots[0].img} alt={`${p.title} 대표 이미지`} sizes="(min-width: 1440px) 1312px, 92vw" eager ar="16 / 10" />
-      <dl class="meta">
-          {p.org && <div><dt class="label">소속</dt><dd>{p.org}</dd></div>}
-          {p.years && <div><dt class="label">기간</dt><dd>{p.years}</dd></div>}
-          <div><dt class="label">카테고리</dt><dd>{p.field}</dd></div>
-      </dl>
-      <figcaption>{p.shots[0].why}</figcaption>
-    </figure>
+    <div class="p-images wrap">
+      {p.shots.map((s, i) => (
+        <figure class="p-img">
+          <Pic img={s.img} alt={`${p.title} 이미지 ${i + 1}`} sizes="(min-width: 1440px) 1312px, 92vw" eager={i === 0} ar="16 / 10" />
+        </figure>
+      ))}
+      {meta.length > 0 && <ul class="meta">{meta.map((m) => <li>{m}</li>)}</ul>}
+    </div>
 
     <div class="p-body wrap">
       {sections.map(([k, v]) => (
@@ -46,25 +48,10 @@ const sections = [
       ))}
     </div>
 
-    {(p.shots.length > 1 || p.reasons.length > 0) && <div class="p-shots wrap">
-      <h2 class="label section-title">(판단 이유)</h2>
-      {p.shots.slice(1).map((s, i) => (
-        <figure class={`shot ${i % 2 ? 'shot-r' : ''}`}>
-          <div class="shot-img"><Pic img={s.img} alt={`${p.title} 작업 이미지 ${i + 2}`} sizes="(min-width: 900px) 60vw, 92vw" /></div>
-          <figcaption>{s.why}</figcaption>
-        </figure>
-      ))}
-      {p.reasons.length > 0 && (
-        <ul class="reasons">{p.reasons.map((r) => <li>{r}</li>)}</ul>
-      )}
-    </div>}
-
-    {(next || prev) && <nav class="next wrap" aria-label={next ? '다음 작업' : '이전 작업'}>
-      <a href={`${base}/work/${(next || prev).slug}/`}>
-        <span class="label">{next ? 'NEXT' : 'PREV'}</span>
-        <span class="next-title">{(next || prev).title}</span>
-      </a>
-    </nav>}
+    <nav class="pager wrap" aria-label="다른 작업으로 이동">
+      {next && <a class="pager-next" href={`${base}/work/${next.slug}/`}>NEXT</a>}
+      {prev && <a class="pager-prev" href={`${base}/work/${prev.slug}/`}>PREV</a>}
+    </nav>
     <div class="swipe" data-prev={prev ? `${base}/work/${prev.slug}/` : ''} data-next={next ? `${base}/work/${next.slug}/` : ''} hidden></div>
     <p class="toast" role="status" aria-live="polite"></p>
   </article>
@@ -94,8 +81,8 @@ const sections = [
 </script>
 
 <style>
-  /* 상세 페이지 글자 크기: 기존의 80% (제목·NEXT 제목·본문·라벨 모두) */
-  .detail { --fs-h1: clamp(1.4rem, 2.72vw, 2.4rem); --fs-label: 0.6rem; --fs-body: 0.85rem; font-size: var(--fs-body); }
+  /* 글자 크기: 제목 48px → 40px. 다른 글자도 같은 비율(40/48)로 맞춤 */
+  .detail { --k: 0.8333; --fs-h1: clamp(1.4583rem, 2.833vw, 2.5rem); --fs-label: calc(0.75rem * var(--k)); --fs-body: calc(1.0625rem * var(--k)); font-size: var(--fs-body); }
 
   .toast {
     position: fixed; left: 50%; top: 50%; z-index: 20;
@@ -110,42 +97,36 @@ const sections = [
 
   .p-head { padding-top: clamp(40px, 6vw, 80px); padding-bottom: 48px; }
   .p-head h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
-  .lead { margin-top: 20px; font-size: clamp(0.9rem, 1.28vw, 1.1rem); line-height: 1.6; color: var(--muted); max-width: 32em; }
-  .meta { margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
-  .meta dd { margin: 4px 0 0; font-weight: 500; font-size: 0.75rem; line-height: 1.5; }
-  .p-cover { margin: 0 auto; }
-  /* 선은 NEXT 선처럼 전체 폭, 글은 읽기 좋게 40em까지만 */
-  .p-cover figcaption { margin-top: 16px; padding-top: 12px; padding-right: max(0px, calc(100% - 40em)); border-top: 1px solid var(--line-strong); }
+
+  /* 이미지: 위에서부터 차례로 */
+  .p-images { display: grid; gap: var(--gutter); }
+  .p-img { margin: 0; }
+
+  /* 정보 줄: 항목마다 앞에 · */
+  .meta { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; }
+  .meta li { font-weight: 500; font-size: calc(0.9375rem * var(--k)); line-height: 1.5; }
+  .meta li::before { content: '· '; }
 
   .p-body { margin-top: clamp(64px, 9vw, 128px); }
   .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: 32px 0; border-top: 1px solid var(--line); }
   .row h2 { grid-column: 1 / span 3; font-size: var(--fs-label); }
   .txt { grid-column: 5 / span 7; }
-  .txt p, .txt li { font-size: 0.9rem; line-height: 1.8; }
-  .txt ul { padding-left: 1.1em; display: grid; gap: 8px; }
+  .txt p, .txt li { font-size: calc(1.125rem * var(--k)); line-height: 1.8; }
+  /* Role 등 목록: 앞에 · */
+  .txt ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .txt li { padding-left: 1em; text-indent: -1em; }
+  .txt li::before { content: '·'; display: inline-block; width: 1em; text-indent: 0; }
 
-  .p-shots { margin-top: clamp(80px, 10vw, 160px); }
-  .section-title { padding-bottom: 16px; border-bottom: 1px solid var(--line-strong); margin-bottom: 48px; }
-  .shot { margin: 0 0 clamp(64px, 8vw, 120px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
-  .shot-img { grid-column: 1 / span 8; }
-  .shot figcaption { grid-column: 9 / span 4; font-size: 0.8rem; line-height: 1.75; border-top: 1px solid var(--line-strong); padding-top: 12px; }
-  .shot-r .shot-img { grid-column: 5 / span 8; order: 2; }
-  .shot-r figcaption { grid-column: 1 / span 4; order: 1; }
-  .reasons { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .reasons li { grid-column: 1 / -1; padding: 16px max(0px, calc(100% - 40em)) 16px 0; border-top: 1px solid var(--line); font-size: calc(1.0625rem * 0.8); }
+  /* 맨 아래: 왼쪽 NEXT, 오른쪽 끝 PREV. 위에 전체 폭 선 */
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: clamp(80px, 10vw, 160px); padding-bottom: clamp(65px, 8.1vw, 126px); }
+  .pager::before { content: ''; flex: 0 0 100%; border-top: 1px solid var(--line-strong); margin-bottom: 24px; }
+  .pager a { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2; }
+  .pager a:hover { color: var(--hover); }
+  .pager-prev { margin-left: auto; }
 
-  .next { margin-top: clamp(80px, 10vw, 160px); padding-bottom: clamp(65px, 8.1vw, 126px); }
-  .next a { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
-  .next-title { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2; }
-  .next a:hover .next-title { color: var(--hover); }
-
-  @media (max-width: 599px) { .p-cover :global(.mat) { --ar: 4 / 5 !important; } }
+  @media (max-width: 599px) { .p-img :global(.mat) { --ar: 4 / 5 !important; } }
   @media (max-width: 899px) {
-    .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
     .row h2 { grid-column: 1 / -1; margin-bottom: 12px; }
     .txt { grid-column: 1 / -1; }
-    .shot-img, .shot-r .shot-img, .shot figcaption, .shot-r figcaption { grid-column: 1 / -1; order: 0; }
-    .shot figcaption { margin-top: 16px; }
-    .reasons li { grid-column: 1 / -1; }
   }
 </style>

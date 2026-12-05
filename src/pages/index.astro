@@ -13,7 +13,8 @@ const updated = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year:
 // 같은 연도는 첫 줄에만 연도를 표시합니다
 const rows = projects.map((p, i) => {
   const year = p.date.slice(0, 4);
-  return { ...p, year, showYear: i === 0 || projects[i - 1].date.slice(0, 4) !== year };
+  const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(p.date.slice(5, 7)) - 1];
+  return { ...p, year, month, showYear: i === 0 || projects[i - 1].date.slice(0, 4) !== year };
 });
 
 // 소개 (기존 PROFILE 페이지 내용. 출처: 이력서. 나이·주소·전화번호는 싣지 않습니다)
@@ -49,7 +50,7 @@ const edu = [
           <li class="row">
             <span class="mono year">{p.showYear ? p.year : ''}</span>
             <a class="title link" href={`${base}/work/${p.slug}/`}>{p.title}</a>
-            <span class="mono date">{p.date}</span>
+            <span class="mono date">{p.month}</span>
           </li>
         ))}
       </ol>
