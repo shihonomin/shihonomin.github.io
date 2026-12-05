@@ -42,7 +42,7 @@ const rows = projects.map((p, i) => {
     </section>
 
     <footer class="foot">
-      <p class="mono copy">© {year} MIN CHOI. ALL RIGHTS RESERVED.</p>
+      <p class="mono copy">© {year} Min Choi. All Rights Reserved.</p>
     </footer>
 
   </div>
@@ -95,7 +95,7 @@ const rows = projects.map((p, i) => {
   .updated { margin-top: 4px; color: var(--muted); font-size: 10px; }
   /* 저작권 문구: UPDATED와 같은 글꼴·색·크기 */
   .foot { margin-top: 56px; }
-  .copy { color: var(--muted); font-size: 10px; }
+  .copy { color: var(--muted); font-size: 10px; text-transform: none; } /* 대소문자는 적은 그대로 */
   .lead { margin-top: 32px; font-size: 15px; line-height: 1.8; max-width: 36em; }
 
   .block { margin-top: 56px; }
