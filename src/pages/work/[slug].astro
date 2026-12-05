@@ -65,9 +65,9 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
 
     <nav class="pager" aria-label="다른 작업으로 이동">
       <div class="pager-in wrap">
-        <span class="pager-slot pager-l">{prev && <a href={`${base}/work/${prev.slug}/`}>PREV</a>}</span>
-        <span class="pager-slot pager-c"><a href={`${base}/`}>INDEX</a></span>
-        <span class="pager-slot pager-r">{next && <a href={`${base}/work/${next.slug}/`}>NEXT</a>}</span>
+        <span class="pager-slot pager-l">{prev && <a href={`${base}/work/${prev.slug}/`} aria-label="더 최신 작업"><span class="t">NEWER</span></a>}</span>
+        <span class="pager-slot pager-c"><a href={`${base}/`} aria-label="작업 목록"><span class="t">INDEX</span></a></span>
+        <span class="pager-slot pager-r">{next && <a href={`${base}/work/${next.slug}/`} aria-label="더 오래된 작업"><span class="t">OLDER</span></a>}</span>
       </div>
     </nav>
     <div class="swipe" data-prev={prev ? `${base}/work/${prev.slug}/` : ''} data-next={next ? `${base}/work/${next.slug}/` : ''} hidden></div>
@@ -76,7 +76,24 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
 </Base>
 
 <script>
-  // 좌우 스와이프: 왼쪽으로 밀면 다음 작업, 오른쪽으로 밀면 이전 작업.
+  // 하단 바 누름 효과: 글자가 눌리며 가로 선으로 줄어든 뒤 이동
+  // NEWER는 선이 왼쪽으로, OLDER는 오른쪽으로 살짝 밀려 가는 방향을 보여 줍니다
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function leave(a) {
+    if (reduce) { location.href = a.href; return; }
+    document.querySelector('.pager').classList.remove('hide');
+    a.classList.add('go');
+    setTimeout(() => { location.href = a.href; }, 300);
+  }
+  document.querySelectorAll('.pager a').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    leave(a);
+  }));
+  // 뒤로 가기로 돌아왔을 때 눌린 상태가 남지 않게
+  addEventListener('pageshow', () => document.querySelectorAll('.pager a.go').forEach((a) => a.classList.remove('go')));
+
+  // 좌우 스와이프: 왼쪽으로 밀면 더 오래된 작업(OLDER), 오른쪽으로 밀면 더 최신 작업(NEWER).
   // 더 갈 곳이 없으면 화면 가운데에 안내가 잠깐 떴다가 사라집니다.
   const nav = document.querySelector('.swipe');
   const toast = document.querySelector('.toast');
@@ -107,9 +124,9 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
     const t = e.changedTouches[0];
     const dx = t.clientX - x0, dy = t.clientY - y0;
     if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 800) return;
-    const url = dx < 0 ? nav.dataset.next : nav.dataset.prev;
-    if (url) location.href = url;
-    else show(dx < 0 ? '마지막 작업입니다' : '첫 번째 작업입니다');
+    const link = document.querySelector(dx < 0 ? '.pager-r a' : '.pager-l a');
+    if (link) leave(link);
+    else show(dx < 0 ? '가장 오래된 작업입니다' : '가장 최신 작업입니다');
   }, { passive: true });
 
   // 캐러셀: 손가락·트랙패드로 넘기거나 ← → 버튼으로 이동, 번호(1 / 5) 표시
@@ -237,7 +254,7 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
   .txt p + p { margin-top: 1em; } /* 문단 사이 간격 */
   .txt .en { opacity: 0.8; font-size: calc(1.125rem * var(--k) - 1pt); } /* 영문: 국문보다 80% 밝기, 1pt 작게 */
 
-  /* 하단 떠 있는 바: 왼쪽 PREV, 가운데 INDEX, 오른쪽 NEXT
+  /* 하단 떠 있는 바: 왼쪽 NEWER(더 최신), 가운데 INDEX, 오른쪽 OLDER(더 오래된)
      글자 휴대폰 15px ~ 컴퓨터 18px, 누르는 높이 52px(컴퓨터 60px). 내리면 숨고 올리면 나타남 */
   .detail { padding-bottom: 120px; } /* 마지막 글이 바에 가리지 않게 */
   .pager { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
@@ -254,10 +271,22 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
   .pager-l a { margin-left: -4px; }
   .pager-r a { margin-right: -4px; }
   .pager a:hover { color: var(--hover); }
+  /* 누름 효과 */
+  .pager a { position: relative; -webkit-tap-highlight-color: transparent; }
+  .pager .t { display: inline-block; transition: transform 0.18s ease, opacity 0.18s ease; }
+  .pager a:active .t { transform: scale(0.94); }
+  .pager a::after { content: ''; position: absolute; left: 14%; right: 14%; top: 50%; height: 2px; margin-top: -1px; background: currentColor; transform: translateX(0) scaleX(0); transition: transform 0.22s ease 0.06s; pointer-events: none; }
+  .pager a:global(.go) .t { transform: scaleY(0.06); opacity: 0; }
+  .pager a:global(.go)::after { transform: translateX(0) scaleX(1); }
+  .pager-l a:global(.go)::after { transform: translateX(-10px) scaleX(1); }
+  .pager-r a:global(.go)::after { transform: translateX(10px) scaleX(1); }
+  @media (prefers-reduced-motion: reduce) { .pager .t, .pager a::after { transition: none; } }
   @media (min-width: 900px) { .pager a { min-height: 60px; } }
   @media (prefers-reduced-motion: reduce) { .pager { transition: none; } }
 
   /* 컴퓨터 화면: 제목 한 줄로 (넘치면 … 처리) */
+  /* 휴대폰: 제목을 줄여 첫 화면에서 아래 글이 보이도록 */
+  @media (max-width: 599px) { .p-head h1 { font-size: 1.125rem; } }
   @media (min-width: 900px) {
     .p-head h1 { max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }

@@ -24,7 +24,7 @@ const rows = projects.map((p, i) => {
       <h1 class="mono name">최민 | MIN CHOI</h1>
       <p class="mono updated">UPDATED {updated}</p>
       <p class="lead" lang="en">Art Director &amp; Design Project Lead with a background in digital agencies and global startups. Specializing in creative direction, visual storytelling, and campaign design, with experience leading design teams, shaping brand identities, and overseeing creative production for global clients.</p>
-      <p class="mono contact-line" lang="en">Please contact me via <a class="link" href={`mailto:${site.email}`}>email</a>.</p>
+      <p class="mono contact-line" lang="en">Please contact me via <a class="link" href={`mailto:${site.email}`}>email</a>.<button type="button" class="seoul" aria-live="polite" title="서울의 지금 (눌러서 일출·일몰 보기)"><span class="orb" aria-hidden="true"></span><span class="seoul-t">SEOUL</span></button></p>
     </header>
 
     <section class="block works" aria-labelledby="works-title">
@@ -42,6 +42,47 @@ const rows = projects.map((p, i) => {
 
   </div>
 </Base>
+
+<script>
+  // 서울의 낮·밤: 서울 시각과 오늘 일출·일몰을 계산해 해/달로 보여 줍니다. 누르면 다음 일출·일몰 시각으로 바뀝니다.
+  function sunTimes(date, lat, lng) {
+    const rad = Math.PI / 180, dayMs = 86400000, J1970 = 2440588, J2000 = 2451545, J0 = 0.0009, e = rad * 23.4397;
+    const toDays = (d) => d.valueOf() / dayMs - 0.5 + J1970 - J2000;
+    const fromJ = (j) => new Date((j + 0.5 - J1970) * dayMs);
+    const lw = rad * -lng, phi = rad * lat, d = toDays(date);
+    const n = Math.round(d - J0 - lw / (2 * Math.PI));
+    const ds = J0 + lw / (2 * Math.PI) + n;
+    const M = rad * (357.5291 + 0.98560028 * ds);
+    const L = M + rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) + rad * 102.9372 + Math.PI;
+    const dec = Math.asin(Math.sin(e) * Math.sin(L));
+    const transit = (a) => J2000 + a + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+    const w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec)));
+    const noon = transit(ds), set = transit(J0 + (w + lw) / (2 * Math.PI) + n);
+    return { rise: fromJ(noon - (set - noon)), set: fromJ(set) };
+  }
+  const el = document.querySelector('.seoul');
+  const label = el.querySelector('.seoul-t');
+  const hm = (d) => d.toLocaleTimeString('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit' });
+  let alt = false;
+  function render() {
+    const now = new Date();
+    const today = sunTimes(now, 37.5665, 126.978);
+    const day = now >= today.rise && now < today.set;
+    const nextRise = now < today.rise ? today.rise : sunTimes(new Date(now.valueOf() + 86400000), 37.5665, 126.978).rise;
+    el.classList.toggle('night', !day);
+    label.textContent = alt
+      ? (day ? `SUNSET ${hm(today.set)}` : `SUNRISE ${hm(nextRise)}`)
+      : `SEOUL ${hm(now)} · ${day ? 'DAY' : 'NIGHT'}`;
+    el.setAttribute('aria-label', day ? `서울은 지금 낮, ${hm(now)}. 해 지는 시각 ${hm(today.set)}` : `서울은 지금 밤, ${hm(now)}. 해 뜨는 시각 ${hm(nextRise)}`);
+  }
+  el.addEventListener('click', () => {
+    alt = !alt;
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    render();
+  });
+  render();
+  setInterval(render, 30000);
+</script>
 
 <style>
   .home { max-width: 760px; margin: 0; padding-top: clamp(40px, 8vw, 96px); padding-bottom: 96px; }
@@ -69,6 +110,17 @@ const rows = projects.map((p, i) => {
   .works { margin-top: 32px; }
   .contact-line .link { color: var(--ink); text-decoration-color: currentColor; }
   .contact-line .link:hover { color: var(--muted); }
+
+  /* 서울의 낮·밤 (email. 오른쪽) */
+  .seoul { display: inline-flex; align-items: center; gap: 6px; margin-left: 14px; padding: 6px 0; border: 0; background: none; font: inherit; color: var(--muted); letter-spacing: inherit; text-transform: inherit; cursor: pointer; vertical-align: middle; -webkit-tap-highlight-color: transparent; }
+  .seoul:hover .seoul-t { color: var(--ink); }
+  .orb { width: 9px; height: 9px; border-radius: 50%; background: #f2b84b; box-shadow: 0 0 0 0 rgba(242, 184, 75, 0.5); animation: glow 2.8s ease-in-out infinite; flex: none; }
+  .seoul:global(.night) .orb { background: transparent; box-shadow: inset -3px 1px 0 0 var(--ink); animation: none; transform: rotate(-20deg); }
+  .seoul:global(.pop) .orb { animation: pop 0.45s ease; }
+  .seoul-t { transition: color 0.2s ease; }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(242, 184, 75, 0.45); } 50% { box-shadow: 0 0 0 4px rgba(242, 184, 75, 0); } }
+  @keyframes pop { 0% { transform: scale(1) rotate(-20deg); } 40% { transform: scale(1.6) rotate(-60deg); } 100% { transform: scale(1) rotate(-20deg); } }
+  @media (prefers-reduced-motion: reduce) { .orb, .seoul:global(.pop) .orb { animation: none; } }
 
   @media (max-width: 599px) {
     .row { grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 12px; }
