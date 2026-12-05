@@ -370,7 +370,7 @@ const classicBase = {
 };
 const lost = ['classic', 1540, 1290];
 const classic = [
-  ['jiyoung-imagination', '2026.11', '박지영 독주회 - Imagination', ['imagination', 1000, 1414]],
+  ['jiyoung-imagination', '2026.11', '박지영 독주회 - Imagination', ['imagination', 1000, 1414], false, [['test-wide-1', 1600, 900], ['test-wide-2', 1600, 1067]]], // 뒤 2개: 가로형 테스트 이미지
   ['rosemarie-les-voyageurs', '2026.05', 'Ensemble de Rosemarié – Les Voyageurs', ['voyageurs', 1600, 2262]],
   ['rosemarie-wild-forest', '2025.06', 'Ensemble de Rosemarié – Wild Forest meets the deep Blue Sea', ['wildforest', 1252, 1781]],
   ['rosemarie-sur-la-musique', '2024.06', 'Ensemble de Rosemarié – Sur la Musique', ['surlamusique', 1246, 1740]],
@@ -383,14 +383,14 @@ const classic = [
   ['rosemarie-violin-duo-2015', '2015.10', 'Ensemble de Rosemarié – 로즈마리 바이올린 두오 리사이틀', ['rosemarie2015', 1118, 1512], true],
   ['duo-aritta', '2011.07', '정희진·강소연 - Duo Aritta', lost, true],
   ['communion-album', '2010.12', '배장흠 · 허희정 - COMMUNION', lost, true],
-].map(([slug, date, title, img, noSource]) => ({
+].map(([slug, date, title, img, noSource, more = []]) => ({
   ...classicBase,
   slug,
   date,
   title,
   years: date.slice(0, 4),
   role: noSource ? [...classicBase.role, '원본 파일은 유실됐고, 남은 이미지만 싣습니다.'] : classicBase.role,
-  shots: [{ img }],
+  shots: [{ img }, ...more.map((m) => ({ img: m }))],
 }));
 
 // 기타 작업: 4개로 나눴습니다. 이미지는 기존 모음 이미지(others)를 같이 씁니다. 나중에 img만 바꾸면 됩니다.

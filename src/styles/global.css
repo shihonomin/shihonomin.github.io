@@ -12,6 +12,7 @@
   --muted: var(--gray2);
   --line: var(--gray3);
   --line-strong: rgba(232, 232, 232, 0.6); /* 밝은 선: 글자색의 60% */
+  --line-mid: rgba(232, 232, 232, 0.35); /* 하단 바 위 선: 기본 선(#2A2A2A)과 밝은 선(60%)의 중간 */
   --mat: #191919; /* 이미지 뒤 회색 바탕: 페이지 바탕(#111)과 차이를 줄임 */
   --toast-bg: rgba(230, 230, 230, 0.92);
   --toast-ink: #1a1a1a;
@@ -36,6 +37,7 @@
     --gray2: #737373;
     --gray3: #e2e2e0;
     --line-strong: rgba(23, 23, 23, 0.6);
+    --line-mid: rgba(23, 23, 23, 0.3);
     --mat: #f0f0ee;
     --toast-bg: rgba(30, 30, 30, 0.9);
     --toast-ink: #f2f2f2;
