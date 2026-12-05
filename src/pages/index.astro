@@ -17,19 +17,6 @@ const rows = projects.map((p, i) => {
   return { ...p, year, month, showYear: i === 0 || projects[i - 1].date.slice(0, 4) !== year };
 });
 
-// 소개 (기존 PROFILE 페이지 내용. 출처: 이력서. 나이·주소·전화번호는 싣지 않습니다)
-// 경력: [기간, 회사, 주요 담당업무]
-const career = [
-  ['2025–2026', '얼스 (EARTH)', 'EcoPro 지속가능경영보고서 프로젝트 매니저'],
-  ['2020', '플래닛다츠 (DOTS)', '삼성닷컴 Apps&Services PDP 기획'],
-  ['2018–2019', '콘텐츠퍼스트 (Contents First)', 'TappyToon 브랜드 리뉴얼 · 프로모션 디자인'],
-  ['2015–2018', '눔코리아 (NOOM Korea)', '세일즈 웹 구축 · 마케팅 디자인 총괄'],
-  ['2014–2015', '이스팀 (Esteem)', '서비스 브랜드 가이드라인 제작 · 광고 제작 총괄'],
-  ['2014', '아이피지덱스트라 (Webershandwick)', '캠페인 광고 콘텐츠 제작 · 바이럴 영상 기획'],
-  ['2012–2013', '아이소바코리아 (Isobar Korea) · 디파이 (DFY)', '삼성전자 PDP 기획 · 홍보영상 기획'],
-  ['2012', '맥시멈커뮤니케이션 (Maximum Comm.)', '신한시크릿 광고 제작 총괄'],
-  ['2009–2010', '쿠오클래식 (Quo Classic)', '아티스트 공연 홍보물 제작'],
-];
 ---
 <Base home>
   <div class="wrap home">
@@ -37,9 +24,10 @@ const career = [
       <h1 class="mono name">최민 | MIN CHOI</h1>
       <p class="mono updated">UPDATED {updated}</p>
       <p class="lead" lang="en">Art Director &amp; Design Project Lead with a background in digital agencies and global startups. Specializing in creative direction, visual storytelling, and campaign design, with experience leading design teams, shaping brand identities, and overseeing creative production for global clients.</p>
+      <p class="mono contact-line" lang="en">Please contact me via <a class="link" href={`mailto:${site.email}`}>email</a>.</p>
     </header>
 
-    <section class="block" aria-labelledby="works-title">
+    <section class="block works" aria-labelledby="works-title">
       <h2 id="works-title" class="mono head">WORKS</h2>
       <ol class="list">
         {rows.map((p) => (
@@ -52,21 +40,6 @@ const career = [
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="career-title">
-      <h2 id="career-title" class="mono head">CAREER</h2>
-      <ol class="list">
-        {career.map(([y, c, d]) => (
-          <li class="row row-info">
-            <span class="mono year">{y}</span>
-            <span class="info"><strong>{c}</strong><span class="desc">{d}</span></span>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <footer class="block contact">
-      <p class="mono contact-line" lang="en">Please contact me via <a class="link" href={`mailto:${site.email}`}>email</a>.</p>
-    </footer>
   </div>
 </Base>
 
@@ -81,25 +54,21 @@ const career = [
   .list { list-style: none; padding: 0; }
   .row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
   .year, .date { color: var(--muted); white-space: nowrap; }
+  .date { font-size: calc(var(--fs-label) * 0.85); } /* 월 표시 85% */
   .title { line-height: 1.5; }
   .title:hover { color: var(--muted); }
 
-  .row-info { grid-template-columns: 7rem minmax(0, 1fr); }
-  .info { line-height: 1.6; }
-  /* 경력: 회사명·업무 모두 굵기·밝기·크기 한 단계 낮춤 */
-  .info { font-size: 0.9375rem; }
-  .info strong { font-weight: 500; color: var(--gray1); }
-  .desc { display: block; font-size: 0.875rem; font-weight: 300; color: var(--gray2); }
 
-  .contact { padding-top: 0; }
   /* 연락처 문장: 이름과 같은 글꼴, 문장은 UPDATED와 같은 회색, email은 이름과 같은 색 + 밑줄 */
-  .contact-line { color: var(--muted); font-size: calc(var(--fs-label) * 0.8); }
+  /* 소개글 아래 한 줄(소개글 행간 27px) 띄고 배치 */
+  .contact-line { margin-top: 27px; color: var(--muted); font-size: calc(var(--fs-label) * 0.8); }
+  /* WORKS와의 간격: 소개글 행간(27px)보다 약간 넓게 */
+  .works { margin-top: 32px; }
   .contact-line .link { color: var(--ink); text-decoration-color: currentColor; }
   .contact-line .link:hover { color: var(--muted); }
 
   @media (max-width: 599px) {
     .row { grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 12px; }
-    .row-info { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 8px; }
     .date { letter-spacing: 0.06em; }
   }
 </style>
