@@ -157,7 +157,7 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   /* 이미지 목록
      휴대폰: 원본 비율 그대로 위에서 아래로
      태블릿·PC: 최대 폭 1100px 안에서 크기가 다른 타일 카드(한 줄에 2~3개, 화면 폭에 따라 자동) */
-  .gallery { display: grid; gap: var(--gutter); max-width: calc(1100px + 2 * var(--side)); margin-top: 16px; }
+  .gallery { display: grid; gap: var(--gutter); max-width: calc(1100px + 2 * var(--side)); margin-top: 16px; margin-left: max(0px, calc((100vw - var(--max)) / 2)); margin-right: auto; } /* 위 글과 왼쪽 시작선 맞춤 */
   .gallery img { width: 100%; height: auto; display: block; }
   @media (min-width: 600px) {
     .gallery { display: block; columns: 3 280px; column-gap: var(--gutter); }
