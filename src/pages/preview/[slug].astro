@@ -148,15 +148,21 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   .toast:global(.on) { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
 
-  /* 무드 영역: 첫 이미지를 가득 채우고 어둡게, 가운데 흰색 제목 (컴퓨터 16:9, 휴대폰 4:3) */
-  .hero { position: relative; aspect-ratio: 16 / 9; max-height: 80svh; width: 100%; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; padding: 0 var(--side); }
+  /* 무드 영역: 첫 이미지를 가득 채우고 어둡게, 가운데 흰색 제목 (태블릿·PC 21:9, 휴대폰 16:9, 최대 화면 높이의 45%) */
+  .hero { position: relative; aspect-ratio: 21 / 9; max-height: 45vh; max-height: 45svh; width: 100%; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; padding: 0 var(--side); }
   .hero::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
   .hero h1 { position: relative; color: #fff; font-weight: 300; font-size: clamp(1.5rem, 3.4vw, 3rem); letter-spacing: -0.02em; line-height: 1.25; text-align: center; max-width: 20em; }
-  @media (max-width: 599px) { .hero { aspect-ratio: 4 / 3; } }
+  @media (max-width: 599px) { .hero { aspect-ratio: 16 / 9; } }
   .meta { margin-top: 16px !important; }
-  /* 이미지 목록: 원본 비율 그대로 위에서 아래로 */
+  /* 이미지 목록
+     휴대폰: 원본 비율 그대로 위에서 아래로
+     태블릿·PC: 최대 폭 1100px 안에서 크기가 다른 타일 카드(한 줄에 2~3개, 화면 폭에 따라 자동) */
   .gallery { display: grid; gap: var(--gutter); max-width: calc(1100px + 2 * var(--side)); margin-top: 16px; }
   .gallery img { width: 100%; height: auto; display: block; }
+  @media (min-width: 600px) {
+    .gallery { display: block; columns: 3 280px; column-gap: var(--gutter); }
+    .gallery img { break-inside: avoid; margin-bottom: var(--gutter); }
+  }
   /* 정보 줄: 항목마다 앞에 · */
   .meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
   .meta li { font-weight: 500; font-size: calc(0.9375rem * var(--k)); line-height: 1.5; }
