@@ -286,7 +286,15 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
 
   /* 컴퓨터 화면: 제목 한 줄로 (넘치면 … 처리) */
   /* 휴대폰: 제목을 줄여 첫 화면에서 아래 글이 보이도록 */
-  @media (max-width: 599px) { .p-head h1 { font-size: 1.125rem; } }
+  @media (max-width: 599px) {
+    .p-head h1 { font-size: 1.125rem; }
+    /* 휴대폰 여백 축소: 첫 화면에서 OBJECTIVE 첫 줄이 하단 바 위에 보이도록 (정보 줄 아래 간격 = 글 끝과 선 사이 간격 20px로 같게 유지) */
+    .p-head { padding-top: 20px; padding-bottom: 12px; }
+    .c-bar { margin-top: 4px; }
+    .p-body { margin-top: 20px; }
+    .row { padding: 20px 0; }
+    .row h2 { margin-bottom: 8px; }
+  }
   @media (min-width: 900px) {
     .p-head h1 { max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
