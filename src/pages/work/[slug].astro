@@ -1,7 +1,7 @@
 ---
 // 상세 페이지 구성 (위에서 아래 순서)
 // 제목 → 이미지 전부(위에서부터 차례로) → 정보 줄(· 소속 · 기간 · 카테고리) → Objective 글 → Approach 글 → NEXT · PREV
-// Objective·Approach 글은 이름 없이 한 열로만 보입니다.
+// Objective·Approach는 한 열: 작은 제목(라벨) 아래에 글
 // 글은 모두 src/data/projects.js 에서 가져옵니다.
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const { p, prev, next } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // 순서: Objective(설명·결과) → Approach(해결 방법)
-const sections = [p.objective, p.approach].filter(Boolean);
+const sections = [['Objective', p.objective], ['Approach', p.approach]].filter(([, v]) => v);
 const meta = [p.org, p.years, p.field].filter(Boolean);
 ---
 <Base title={p.title} description={p.summary}>
@@ -35,8 +35,11 @@ const meta = [p.org, p.years, p.field].filter(Boolean);
     </div>
 
     <div class="p-body wrap">
-      {sections.map((v) => (
-        <section class="row"><p class="txt">{v}</p></section>
+      {sections.map(([k, v]) => (
+        <section class="row">
+          <h2 class="label">{k}</h2>
+          <p class="txt">{v}</p>
+        </section>
       ))}
     </div>
 
@@ -99,9 +102,10 @@ const meta = [p.org, p.years, p.field].filter(Boolean);
   .meta li { font-weight: 500; font-size: calc(0.9375rem * var(--k)); line-height: 1.5; }
   .meta li::before { content: '· '; }
 
-  .p-body { margin-top: clamp(64px, 9vw, 128px); }
+  .p-body { margin-top: 32px; } /* 정보 줄 아래 간격: Objective·Approach 사이와 같게 */
   /* 글: 한 열. 선은 전체 폭, 글은 읽기 좋게 48em까지 */
   .row { padding: 32px 0; border-top: 1px solid var(--line); }
+  .row h2 { font-size: var(--fs-label); margin-bottom: 12px; }
   .txt { max-width: 48em; font-size: calc(1.125rem * var(--k)); line-height: 1.8; }
 
   /* 맨 아래: 왼쪽 NEXT, 오른쪽 끝 PREV. 위에 전체 폭 선 */
