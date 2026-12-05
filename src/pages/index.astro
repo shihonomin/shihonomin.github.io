@@ -6,6 +6,7 @@ import { projects, site } from '../data/projects.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // 업데이트 날짜: 사이트를 빌드한 날 (한국 시간)
+const year = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', year: 'numeric' }).format(new Date()); // 저작권 연도: 배포한 해
 const updated = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' })
   .format(new Date())
   .replaceAll('-', '.');
@@ -39,6 +40,10 @@ const rows = projects.map((p, i) => {
         ))}
       </ol>
     </section>
+
+    <footer class="foot">
+      <p class="mono copy">© {year} MIN CHOI. ALL RIGHTS RESERVED.</p>
+    </footer>
 
   </div>
 </Base>
@@ -88,6 +93,9 @@ const rows = projects.map((p, i) => {
   .home { max-width: 760px; margin: 0; padding-top: clamp(40px, 8vw, 96px); padding-bottom: 96px; }
   .name { font-size: var(--fs-label); }
   .updated { margin-top: 4px; color: var(--muted); font-size: 10px; }
+  /* 저작권 문구: UPDATED와 같은 글꼴·색·크기 */
+  .foot { margin-top: 56px; }
+  .copy { color: var(--muted); font-size: 10px; }
   .lead { margin-top: 32px; font-size: 15px; line-height: 1.8; max-width: 36em; }
 
   .block { margin-top: 56px; }
