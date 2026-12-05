@@ -23,35 +23,24 @@ const meta = [p.years, p.field].filter(Boolean); // 정보 줄: 연도 | 카테�
 const COUNT = 5;
 const slides = Array.from({ length: Math.max(COUNT, p.shots.length) }, (_, i) => p.shots[i % p.shots.length]);
 const src = (name, size) => `${base}/img/${name}-${size}.webp`;
+// 이미지 줄 구성 (studiofnt 참고): 가로형(가로÷세로 ≥ 1.2)은 한 줄에 1장 가득, 세로형·정사각형은 2장씩 나란히
+const rows = [];
+let pair = [];
+for (const s of p.shots) {
+  const [, w, h] = s.img;
+  if (w / h >= 1.2) { if (pair.length) { rows.push(pair); pair = []; } rows.push([s]); rows[rows.length - 1].full = true; }
+  else { pair.push(s); if (pair.length === 2) { rows.push(pair); pair = []; } }
+}
+if (pair.length) rows.push(pair);
 // 캐러셀 높이 기준: 가장 세로로 긴 이미지의 비율 (그 이미지가 화면 폭에 꽉 차는 높이)
 const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
 ---
 <Base title={p.title} description={p.summary}>
   <article class="detail">
-    <header class="p-head wrap">
+    <header class="hero hero-w" style={`background-image:url(${src(p.shots[0].img[0], 1600)})`}>
       <h1>{p.title}</h1>
     </header>
-
-    <section class="carousel" aria-roledescription="carousel" aria-label={`${p.title} 이미지`} style={`--r:${rMin.toFixed(4)}`}>
-      <div class="track" tabindex="0">
-        {slides.map((s, i) => {
-          const [n, w, h] = s.img;
-          return (
-            <figure class="slide" aria-label={`${i + 1} / ${slides.length}`} style={`--sr:${(w / h).toFixed(4)}`}>
-              <img src={src(n, 1600)} srcset={`${src(n, 800)} ${Math.min(w, 800)}w, ${src(n, 1600)} ${Math.min(w, 1600)}w`} sizes="(min-width: 900px) 60vw, 92vw" width={w} height={h} alt={`${p.title} 이미지 ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
-            </figure>
-          );
-        })}
-      </div>
-      <div class="c-bar wrap">
-        {meta.length > 0 ? <ul class="meta">{meta.map((m) => <li>{m}</li>)}</ul> : <span></span>}
-        <div class="c-ctrl">
-          <button type="button" class="c-btn c-prev" aria-label="이전 이미지">←</button>
-          <span class="c-count mono" aria-live="polite">1 / {slides.length}</span>
-          <button type="button" class="c-btn c-next" aria-label="다음 이미지">→</button>
-        </div>
-      </div>
-    </section>
+    {meta.length > 0 && <div class="wrap"><ul class="meta">{meta.map((m) => <li>{m}</li>)}</ul></div>}
 
     <div class="p-body wrap">
       {sections.map(([k, ko, en]) => (
@@ -63,6 +52,14 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
           </div>
         </section>
       ))}
+    </div>
+
+    <div class="gallery wrap">
+      {p.shots.map((s, i) => {
+        const [n, w, h] = s.img;
+        const tall = w / h < 1;
+        return <img class={`g-${['l', 'r', 'f'][i % 3]}${tall ? ' g-tall' : ''}`} src={src(n, 1600)} srcset={`${src(n, 800)} ${Math.min(w, 800)}w, ${src(n, 1600)} ${Math.min(w, 1600)}w`} sizes="(min-width: 1440px) 1312px, 92vw" width={w} height={h} alt={p.title} loading="lazy" decoding="async" />;
+      })}
     </div>
 
     <nav class="pager" aria-label="다른 작업으로 이동">
@@ -111,7 +108,7 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   let on = false;
   addEventListener('touchstart', (e) => {
     const t = e.touches[0];
-    on = e.touches.length === 1 && t.clientX > EDGE && t.clientX < innerWidth - EDGE && !e.target.closest('.carousel'); // 캐러셀 안에서는 이미지만 넘김
+    on = e.touches.length === 1 && t.clientX > EDGE && t.clientX < innerWidth - EDGE; // 캐러셀 안에서는 이미지만 넘김
     x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
   }, { passive: true });
   // 손가락이 가로로 움직이는 동안에는 화면이 좌우로 밀리지 않게 막습니다 (세로 스크롤과 확대는 그대로)
@@ -130,77 +127,6 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
     if (link) leave(link);
     else show(dx < 0 ? '가장 오래된 작업입니다' : '가장 최신 작업입니다');
   }, { passive: true });
-
-  // 캐러셀: 손가락·트랙패드로 넘기거나 ← → 버튼으로 이동, 번호(1 / 5) 표시
-  const track = document.querySelector('.track');
-  const items = [...document.querySelectorAll('.slide')];
-  const count = document.querySelector('.c-count');
-  const bPrev = document.querySelector('.c-prev');
-  const bNext = document.querySelector('.c-next');
-  const padL = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
-  const current = () => {
-    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) return items.length - 1;
-    let best = 0, d = Infinity;
-    items.forEach((el, i) => { const x = Math.abs(el.offsetLeft - padL() - track.scrollLeft); if (x < d) { d = x; best = i; } });
-    return best;
-  };
-  const update = () => {
-    const i = current();
-    count.textContent = `${i + 1} / ${items.length}`;
-    bPrev.disabled = track.scrollLeft <= 2;
-    bNext.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
-  };
-  const go = (i) => { const el = items[Math.max(0, Math.min(items.length - 1, i))]; track.scrollTo({ left: el.offsetLeft - padL(), behavior: 'smooth' }); };
-  bPrev.addEventListener('click', () => go(current() - 1));
-  bNext.addEventListener('click', () => go(current() + 1));
-  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); } });
-  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-
-  // 컴퓨터: 마우스로 이미지를 잡고 끌어서 넘기기 (휴대폰 밀기와 같게)
-  let drag = null, justDragged = false;
-  track.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag = { x: e.clientX, left: track.scrollLeft, start: current(), moved: false, id: e.pointerId };
-    track.classList.add('dragging');
-  });
-  track.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; try { track.setPointerCapture(drag.id); } catch {} }
-    if (drag.moved) track.scrollLeft = drag.left - dx;
-  });
-  const endDrag = (e) => {
-    if (!drag) return;
-    const { moved, start, x } = drag;
-    const dx = e.clientX - x;
-    drag = null;
-    justDragged = moved;
-    if (!moved) { track.classList.remove('dragging'); return; }
-    let i = current();
-    if (i === start && Math.abs(dx) > 40) i = start + (dx < 0 ? 1 : -1); // 조금만 끌어도 한 장 넘김
-    go(i);
-    setTimeout(() => track.classList.remove('dragging'), 450); // 부드럽게 멈춘 뒤 자석 정렬 복원
-  };
-  track.addEventListener('pointerup', endDrag);
-  track.addEventListener('pointercancel', endDrag);
-  track.addEventListener('click', (e) => { if (justDragged) { e.preventDefault(); e.stopPropagation(); justDragged = false; } }, true);
-  addEventListener('resize', update);
-  update();
-
-  // 휴대폰 첫 화면: 하단 바 위로 OBJECTIVE 글이 '줄 단위'로 딱 끊겨 보이게 맞춤
-  // (다음 줄 윗부분이 바 위로 살짝 보이면, 그만큼 글 시작 위치를 내려 바 뒤로 숨김)
-  (function fitFold() {
-    if (innerWidth >= 600) return;
-    const body = document.querySelector('.p-body');
-    const p = document.querySelector('.p-body .txt p');
-    const barEl = document.querySelector('.pager');
-    if (!body || !p || !barEl) return;
-    const lh = parseFloat(getComputedStyle(p).lineHeight);
-    const gap = barEl.getBoundingClientRect().top - p.getBoundingClientRect().top; // 바 위로 보이는 글 높이
-    if (gap < lh) return; // 첫 줄도 다 안 보이면 건드리지 않음
-    const rest = gap % lh; // 다음 줄이 삐져나온 높이
-    if (rest > 1) body.style.marginTop = `${parseFloat(getComputedStyle(body).marginTop) + rest + 1}px`;
-  })();
 
   // 하단 바: 처음엔 보이고, 내리면 숨고, 올리면 나타남 (맨 아래에 닿으면 다시 보임)
   const bar = document.querySelector('.pager');
@@ -230,35 +156,27 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   }
   .toast:global(.on) { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-  .p-head { padding-top: 32px; padding-bottom: 16px; } /* 제목을 맨 위로, 이미지와 간격 16px */
-  .p-head h1 { font-size: calc(var(--fs-h1) + 0.5pt); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
 
-  /* 캐러셀: 회색 틀 없이 이미지만. 모든 이미지를 같은 높이로 맞추고 가로는 각자 비율대로
-     (가로형은 화면보다 넓어질 수 있음 → 밀어서 나머지를 봄)
-     높이 = min(최대 높이, 화면 폭 ÷ 가장 세로로 긴 이미지의 비율)
-     휴대폰: 최대 높이 = 화면 높이의 70% / 컴퓨터: 화면 높이 - 220px(최대 820px) */
-  .carousel { --pad: max(var(--side), calc((100vw - var(--max)) / 2 + var(--side)));
-    --cw: calc(100vw - 2 * var(--side));
-    --H: min(70vh, calc(var(--cw) / var(--r))); --H: min(70svh, calc(var(--cw) / var(--r))); }
-  .track { position: relative; display: flex; gap: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); padding: 0 var(--pad); scrollbar-width: none; touch-action: pan-x pan-y pinch-zoom; }
-  .track::-webkit-scrollbar { display: none; }
-  @media (hover: hover) and (pointer: fine) { .track { cursor: grab; } }
-  .track:global(.dragging) { cursor: grabbing; scroll-snap-type: none; }
-  .track:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-  .slide { flex: 0 0 auto; margin: 0; height: var(--H); aspect-ratio: var(--sr); scroll-snap-align: start; }
-  .slide img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-select: none; }
-  .c-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 8px; }
-  .c-ctrl { display: flex; align-items: center; flex: none; }
-  .c-btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; padding: 0; background: none; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
-  .c-btn:disabled { opacity: 0.3; cursor: default; }
-  .c-btn:not(:disabled):hover { color: var(--hover); }
-  .c-count { min-width: 4.5em; text-align: center; color: var(--muted); font-size: var(--fs-label); }
-  .c-next { margin-right: -12px; }
-  @media (min-width: 900px) {
-    /* 첫 화면에서 제목·이미지·번호 줄이 하단 바에 가리지 않는 최대 높이 */
-    .carousel { --cw: calc(min(100vw, var(--max)) - 2 * var(--side)); --H: min(calc(100vh - 220px), 820px, calc(var(--cw) / var(--r))); --H: min(calc(100svh - 220px), 820px, calc(var(--cw) / var(--r))); }
+  /* 무드 영역: 첫 이미지를 가득 채우고 어둡게, 가운데 흰색 제목 (높이 절반: 태블릿·PC 42:9, 휴대폰 32:9, 최대 화면 높이의 22.5%) */
+  .hero { position: relative; max-width: calc(min(100%, var(--max)) - 2 * var(--side)); margin: 0 auto; aspect-ratio: 42 / 9; max-height: 22.5vh; max-height: 22.5svh; width: 100%; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; padding: 0 var(--side); }
+  /* 무드 영역 폭 = 아래 이미지 폭 (화면 전체가 아님) → 확대가 덜 됨 */
+  .hero::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.75); } /* 이미지가 거의 안 보일 만큼 어둡게 (55% → 75%) */
+  .hero h1 { position: relative; color: #fff; font-weight: 300; font-size: clamp(1.5rem, 3.4vw, 3rem); letter-spacing: -0.02em; line-height: 1.25; text-align: center; max-width: 20em; }
+  @media (max-width: 599px) { .hero { aspect-ratio: 32 / 9; } }
+  .meta { margin-top: 16px !important; }
+  /* 이미지 목록 (plus-ex 이센허브 참고): 자르지 않고 폭을 바꿔 왼쪽·오른쪽·전체 폭 순서로 번갈아 배치
+     휴대폰: 모두 한 장씩 폭 가득 / 태블릿·PC: 왼쪽 75% → 오른쪽 60% → 전체 100% 반복, 세로 이미지는 폭을 줄여(왼쪽 45%·오른쪽 38%·가운데 50%) 너무 커지지 않게 */
+  .gallery { margin-top: 16px; display: grid; gap: var(--gutter); }
+  .gallery img { width: 100%; height: auto; display: block; }
+  @media (min-width: 600px) {
+    .gallery { gap: clamp(24px, 4vw, 64px); }
+    .gallery img.g-l { width: 75%; justify-self: start; }
+    .gallery img.g-r { width: 60%; justify-self: end; }
+    .gallery img.g-f { width: 100%; }
+    .gallery img.g-l.g-tall { width: 45%; }
+    .gallery img.g-r.g-tall { width: 38%; }
+    .gallery img.g-f.g-tall { width: 50%; justify-self: center; }
   }
-
   /* 정보 줄: 항목마다 앞에 · */
   .meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
   .meta li { font-weight: 500; font-size: calc(0.9375rem * var(--k)); line-height: 1.5; }
@@ -298,22 +216,18 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   .pager a:global(.go)::after { transform: translateX(0) scaleX(1); }
   .pager-l a:global(.go)::after { transform: translateX(-10px) scaleX(1); }
   .pager-r a:global(.go)::after { transform: translateX(10px) scaleX(1); }
-  @media (prefers-reduced-motion: reduce) { .pager .t, .pager a::after { transition: none; } }
+  /* 화살표 꺽쇠: 선 끝에 붙는 > 모양 (NEWER는 왼쪽으로 뒤집음). 선과 같은 2px 굵기, 크기 9×14px. 3px 바깥으로 옮겨 선 끝이 꺽쇠 안에 묻히게 함 (선이 튀어나오지 않게).
+     SVG 모양을 글자색으로 칠해서, 상자 크기 계산 방식(border-box)과 상관없이 모양이 같게 나옴 */
+  .pager-l a::before, .pager-r a::before { content: ''; position: absolute; top: 50%; width: 9px; height: 14px; margin-top: -7px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 14'%3E%3Cpath d='M1 1 7 7 1 13' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 100% 100%; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 14'%3E%3Cpath d='M1 1 7 7 1 13' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    opacity: 0; transition: transform 0.22s ease 0.06s, opacity 0.12s ease 0.16s; pointer-events: none; }
+  .pager-r a::before { right: calc(14% - 3px); transform: translateX(0); }
+  .pager-l a::before { left: calc(14% - 3px); transform: translateX(0) scaleX(-1); }
+  .pager-r a:global(.go)::before { opacity: 1; transform: translateX(10px); }
+  .pager-l a:global(.go)::before { opacity: 1; transform: translateX(-10px) scaleX(-1); }
+  @media (prefers-reduced-motion: reduce) { .pager .t, .pager a::after, .pager a::before { transition: none; } }
   @media (min-width: 900px) { .pager a { min-height: 60px; } }
   @media (prefers-reduced-motion: reduce) { .pager { transition: none; } }
 
   /* 컴퓨터 화면: 제목 한 줄로 (넘치면 … 처리) */
-  /* 휴대폰: 제목을 줄여 첫 화면에서 아래 글이 보이도록 */
-  @media (max-width: 599px) {
-    .p-head h1 { font-size: calc(1.125rem + 0.5pt); }
-    /* 휴대폰 여백 축소: 첫 화면에서 OBJECTIVE 첫 줄이 하단 바 위에 보이도록 (정보 줄 아래 간격 = 글 끝과 선 사이 간격 16px로 같게 유지) */
-    .p-head { padding-top: 12px; padding-bottom: 12px; }
-    .c-bar { margin-top: 4px; }
-    .p-body { margin-top: 16px; }
-    .row { padding: 16px 0; }
-    .row h2 { margin-bottom: 8px; }
-  }
-  @media (min-width: 900px) {
-    .p-head h1 { max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  }
 </style>

@@ -370,7 +370,7 @@ const classicBase = {
 };
 const lost = ['classic', 1540, 1290];
 const classic = [
-  ['jiyoung-imagination', '2026.11', '박지영 독주회 - Imagination', ['imagination', 1000, 1414], false, [['test-wide-1', 1600, 900], ['test-wide-2', 1600, 1067]]], // 뒤 2개: 가로형 테스트 이미지
+  ['jiyoung-imagination', '2026.11', '박지영 독주회 - Imagination', ['imagination', 1000, 1414]],
   ['rosemarie-les-voyageurs', '2026.05', 'Ensemble de Rosemarié – Les Voyageurs', ['voyageurs', 1600, 2262]],
   ['rosemarie-wild-forest', '2025.06', 'Ensemble de Rosemarié – Wild Forest meets the deep Blue Sea', ['wildforest', 1252, 1781]],
   ['rosemarie-sur-la-musique', '2024.06', 'Ensemble de Rosemarié – Sur la Musique', ['surlamusique', 1246, 1740]],

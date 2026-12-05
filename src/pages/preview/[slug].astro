@@ -217,12 +217,15 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   .pager a:global(.go)::after { transform: translateX(0) scaleX(1); }
   .pager-l a:global(.go)::after { transform: translateX(-10px) scaleX(1); }
   .pager-r a:global(.go)::after { transform: translateX(10px) scaleX(1); }
-  /* 화살표 꺽쇠: 선 끝에 붙음 (NEWER는 왼쪽 <, OLDER는 오른쪽 >). 선 굵기와 같은 2px, 선이 다 그려질 즈음 나타남 */
-  .pager-l a::before, .pager-r a::before { content: ''; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -4.5px; border: solid currentColor; border-width: 0 0 2px 2px; opacity: 0; transition: transform 0.22s ease 0.06s, opacity 0.12s ease 0.16s; pointer-events: none; }
-  .pager-l a::before { left: calc(14% + 1px); transform: translateX(0) rotate(45deg); }
-  .pager-r a::before { right: calc(14% + 1px); transform: translateX(0) rotate(-135deg); }
-  .pager-l a:global(.go)::before { opacity: 1; transform: translateX(-10px) rotate(45deg); }
-  .pager-r a:global(.go)::before { opacity: 1; transform: translateX(10px) rotate(-135deg); }
+  /* 화살표 꺽쇠: 선 끝에 붙는 > 모양 (NEWER는 왼쪽으로 뒤집음). 선과 같은 2px 굵기, 크기 9×14px. 3px 바깥으로 옮겨 선 끝이 꺽쇠 안에 묻히게 함 (선이 튀어나오지 않게).
+     SVG 모양을 글자색으로 칠해서, 상자 크기 계산 방식(border-box)과 상관없이 모양이 같게 나옴 */
+  .pager-l a::before, .pager-r a::before { content: ''; position: absolute; top: 50%; width: 9px; height: 14px; margin-top: -7px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 14'%3E%3Cpath d='M1 1 7 7 1 13' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 100% 100%; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 14'%3E%3Cpath d='M1 1 7 7 1 13' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    opacity: 0; transition: transform 0.22s ease 0.06s, opacity 0.12s ease 0.16s; pointer-events: none; }
+  .pager-r a::before { right: calc(14% - 3px); transform: translateX(0); }
+  .pager-l a::before { left: calc(14% - 3px); transform: translateX(0) scaleX(-1); }
+  .pager-r a:global(.go)::before { opacity: 1; transform: translateX(10px); }
+  .pager-l a:global(.go)::before { opacity: 1; transform: translateX(-10px) scaleX(-1); }
   @media (prefers-reduced-motion: reduce) { .pager .t, .pager a::after, .pager a::before { transition: none; } }
   @media (min-width: 900px) { .pager a { min-height: 60px; } }
   @media (prefers-reduced-motion: reduce) { .pager { transition: none; } }
