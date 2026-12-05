@@ -29,7 +29,6 @@ const sections = [
       <Pic img={p.shots[0].img} alt={`${p.title} 대표 이미지`} sizes="(min-width: 1440px) 1312px, 92vw" eager ar="16 / 10" />
       <dl class="meta">
           {p.org && <div><dt class="label">소속</dt><dd>{p.org}</dd></div>}
-          {p.position && <div><dt class="label">역할</dt><dd>{p.position}</dd></div>}
           {p.years && <div><dt class="label">기간</dt><dd>{p.years}</dd></div>}
           <div><dt class="label">카테고리</dt><dd>{p.field}</dd></div>
       </dl>
@@ -112,7 +111,7 @@ const sections = [
   .p-head { padding-top: clamp(40px, 6vw, 80px); padding-bottom: 48px; }
   .p-head h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
   .lead { margin-top: 20px; font-size: clamp(0.9rem, 1.28vw, 1.1rem); line-height: 1.6; color: var(--muted); max-width: 32em; }
-  .meta { margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .meta { margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
   .meta dd { margin: 4px 0 0; font-weight: 500; font-size: 0.75rem; line-height: 1.5; }
   .p-cover { margin: 0 auto; }
   /* 선은 NEXT 선처럼 전체 폭, 글은 읽기 좋게 40em까지만 */
