@@ -174,7 +174,12 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   .gallery { margin-top: 16px; display: grid; gap: var(--gutter); }
   .g-row { display: grid; gap: var(--gutter); align-items: start; }
   .gallery img { width: 100%; height: auto; display: block; }
-  @media (min-width: 600px) { .g-pair { grid-template-columns: 1fr 1fr; } }
+  /* 태블릿·PC: studiofnt처럼 정해진 비율로 잘라 크기를 맞춤 (한 장 줄 3:2, 두 장 줄 정사각형) */
+  @media (min-width: 600px) {
+    .g-pair { grid-template-columns: 1fr 1fr; }
+    .g-full img { aspect-ratio: 3 / 2; object-fit: cover; }
+    .g-pair img { aspect-ratio: 1 / 1; object-fit: cover; }
+  }
   /* 정보 줄: 항목마다 앞에 · */
   .meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
   .meta li { font-weight: 500; font-size: calc(0.9375rem * var(--k)); line-height: 1.5; }
