@@ -12,7 +12,11 @@
   --muted: var(--gray2);
   --line: var(--gray3);
   --line-strong: rgba(232, 232, 232, 0.6); /* 밝은 선: 글자색의 60% */
+  --mat: #191919; /* 이미지 뒤 회색 바탕: 페이지 바탕(#111)과 차이를 줄임 */
+  --toast-bg: rgba(230, 230, 230, 0.92);
+  --toast-ink: #1a1a1a;
   --hover: var(--gray2);
+  color-scheme: dark;
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --gutter: 24px;
   --side: clamp(20px, 4vw, 64px);
@@ -20,6 +24,22 @@
   --fs-h1: clamp(1.75rem, 3.4vw, 3rem);
   --fs-body: 1.0625rem;
   --fs-label: 0.75rem;
+}
+
+/* 라이트 모드: 기기 설정(라이트/다크/자동)을 따라 색이 바뀝니다 */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --paper: #fafaf9;
+    --ink: #171717;
+    --gray1: #4a4a4a;
+    --gray2: #737373;
+    --gray3: #e2e2e0;
+    --line-strong: rgba(23, 23, 23, 0.6);
+    --mat: #f0f0ee;
+    --toast-bg: rgba(30, 30, 30, 0.9);
+    --toast-ink: #f2f2f2;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -70,11 +90,11 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 .brand:hover { color: var(--gray2); }
 
 /* 이미지 매트: 출처마다 배경이 다른 이미지를 같은 바탕 위에 올려 한 사이트로 보이게 합니다 */
-.mat { background: var(--gray3); aspect-ratio: var(--ar, 4 / 3); padding: clamp(16px, 5%, 56px); display: flex; }
+.mat { background: var(--mat); aspect-ratio: var(--ar, 4 / 3); padding: clamp(16px, 5%, 56px); display: flex; }
 .mat img { width: 100%; height: 100%; object-fit: contain; }
 
 /* 꽉 찬 카드: 여백과 선 없이 이미지가 칸을 가득 채웁니다 */
-.cover { aspect-ratio: var(--ar, 4 / 3); overflow: hidden; background: var(--gray3); }
+.cover { aspect-ratio: var(--ar, 4 / 3); overflow: hidden; background: var(--mat); }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

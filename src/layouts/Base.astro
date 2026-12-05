@@ -9,10 +9,13 @@ const preloadFonts = [81, 85, 87, 88, 89, 90, 91].map((n) => `${base}/fonts/woff
 const pageTitle = title ? `${title} — MIN CHOI PORTFOLIO` : 'MIN CHOI PORTFOLIO';
 ---
 <!doctype html>
-<html lang="ko" style="color-scheme: dark">
+<html lang="ko">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
