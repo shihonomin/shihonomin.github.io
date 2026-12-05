@@ -187,6 +187,21 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   addEventListener('resize', update);
   update();
 
+  // 휴대폰 첫 화면: 하단 바 위로 OBJECTIVE 글이 '줄 단위'로 딱 끊겨 보이게 맞춤
+  // (다음 줄 윗부분이 바 위로 살짝 보이면, 그만큼 글 시작 위치를 내려 바 뒤로 숨김)
+  (function fitFold() {
+    if (innerWidth >= 600) return;
+    const body = document.querySelector('.p-body');
+    const p = document.querySelector('.p-body .txt p');
+    const barEl = document.querySelector('.pager');
+    if (!body || !p || !barEl) return;
+    const lh = parseFloat(getComputedStyle(p).lineHeight);
+    const gap = barEl.getBoundingClientRect().top - p.getBoundingClientRect().top; // 바 위로 보이는 글 높이
+    if (gap < lh) return; // 첫 줄도 다 안 보이면 건드리지 않음
+    const rest = gap % lh; // 다음 줄이 삐져나온 높이
+    if (rest > 1) body.style.marginTop = `${parseFloat(getComputedStyle(body).marginTop) + rest + 1}px`;
+  })();
+
   // 하단 바: 처음엔 보이고, 내리면 숨고, 올리면 나타남 (맨 아래에 닿으면 다시 보임)
   const bar = document.querySelector('.pager');
   let lastY = scrollY;
@@ -216,7 +231,7 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   .toast:global(.on) { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
   .p-head { padding-top: 32px; padding-bottom: 16px; } /* 제목을 맨 위로, 이미지와 간격 16px */
-  .p-head h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
+  .p-head h1 { font-size: calc(var(--fs-h1) + 0.5pt); font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; max-width: 16em; }
 
   /* 캐러셀: 회색 틀 없이 이미지만. 모든 이미지를 같은 높이로 맞추고 가로는 각자 비율대로
      (가로형은 화면보다 넓어질 수 있음 → 밀어서 나머지를 봄)
@@ -290,7 +305,7 @@ const rMin = Math.min(...slides.map((s) => s.img[1] / s.img[2]));
   /* 컴퓨터 화면: 제목 한 줄로 (넘치면 … 처리) */
   /* 휴대폰: 제목을 줄여 첫 화면에서 아래 글이 보이도록 */
   @media (max-width: 599px) {
-    .p-head h1 { font-size: 1.125rem; }
+    .p-head h1 { font-size: calc(1.125rem + 0.5pt); }
     /* 휴대폰 여백 축소: 첫 화면에서 OBJECTIVE 첫 줄이 하단 바 위에 보이도록 (정보 줄 아래 간격 = 글 끝과 선 사이 간격 16px로 같게 유지) */
     .p-head { padding-top: 12px; padding-bottom: 12px; }
     .c-bar { margin-top: 4px; }
