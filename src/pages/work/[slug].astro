@@ -163,9 +163,10 @@ const src = (name, size) => `${base}/img/${name}-${size}.webp`;
     .gallery img.g-f.g-tall { width: 50%; justify-self: center; }
   }
   /* 정보 줄: 항목마다 앞에 · */
-  .meta { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
+  /* 항목마다 앞에 구분선 |. 줄 맨 앞에 오는 구분선은 왼쪽 28px를 잘라 내 안 보이게 함 (줄바꿈돼도 줄이 |로 시작하지 않음) */
+  .meta { list-style: none; margin: 16px 0 0 -28px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; clip-path: inset(0 0 0 28px); }
   .meta li { font-weight: 500; font-size: calc(0.9375rem * var(--k)); line-height: 1.5; }
-  .meta li + li::before { content: '|'; opacity: 0.4; margin: 0 12px; } /* 항목 사이 구분선 */
+  .meta li::before { content: '|'; display: inline-block; width: 28px; text-align: center; opacity: 0.4; }
 
   .p-body { margin-top: 32px; } /* 정보 줄 아래 간격: Objective·Approach 사이와 같게 */
   /* 글: 한 열. 선은 전체 폭, 글은 읽기 좋게 48em까지 */
