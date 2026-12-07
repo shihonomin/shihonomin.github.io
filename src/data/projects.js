@@ -257,9 +257,17 @@ const base = [
       '페이지 제작은 디자이너 팀이 맡았습니다.',
     ],
     shots: [
-      {
-        img: ['ecopro', 1515, 1315],
-      },
+      { img: ['ecopro2025-1', 1600, 960] },
+      { img: ['ecopro2025-2', 1600, 960] },
+      { img: ['ecopro2025-3', 1600, 960] },
+      { img: ['ecopro2025-4', 1600, 960] },
+      { img: ['ecopro2025-5', 1600, 960] },
+      { img: ['ecopro2025-6', 1600, 960] },
+      { img: ['ecopro2025-7', 1600, 960] },
+      { img: ['ecopro2025-8', 1600, 960] },
+      { img: ['ecopro2025-9', 1600, 960] },
+      { img: ['ecopro2025-10', 1600, 960] },
+      { img: ['ecopro2025-11', 1600, 960] },
     ],
     reasons: ['그리드와 탭: 데이터가 많은 쪽에서도 원하는 내용을 찾기 쉽게 했습니다.'],
   },
@@ -338,8 +346,22 @@ const base = [
   },
 ];
 
-// EcoPro 2025년 작업: 2026년 작업과 같은 글·이미지를 씁니다 (따로 준비되면 textKey와 shots만 바꾸면 됩니다)
-base.push({ ...base.find((p) => p.slug === 'ecopro-report'), slug: 'ecopro-report-2025', date: '2025.04', years: '2025', textKey: 'ecopro-report' });
+// EcoPro 2025년 작업: 2026년 작업과 같은 글을 쓰고, 이미지는 ecopro2024-1~11을 씁니다
+base.push({ ...base.find((p) => p.slug === 'ecopro-report'), slug: 'ecopro-report-2025', date: '2025.04', years: '2025', textKey: 'ecopro-report',
+  shots: [
+    { img: ['ecopro2024-1', 1600, 962] },
+    { img: ['ecopro2024-2', 1600, 962] },
+    { img: ['ecopro2024-3', 1600, 962] },
+    { img: ['ecopro2024-4', 1600, 959] },
+    { img: ['ecopro2024-5', 1600, 961] },
+    { img: ['ecopro2024-6', 1600, 964] },
+    { img: ['ecopro2024-7', 1600, 959] },
+    { img: ['ecopro2024-8', 1600, 959] },
+    { img: ['ecopro2024-9', 1600, 961] },
+    { img: ['ecopro2024-10', 1600, 957] },
+    { img: ['ecopro2024-11', 1600, 954] },
+  ],
+});
 
 
 // 삼성전자 상세페이지: 기간별로 3개로 나눴습니다 (글은 기존 묶음 페이지에서 그대로 가져옴)
@@ -364,7 +386,7 @@ const samsung = [
       '플래그십 제품 PDP(Product Detail Page) 비주얼 콘셉트 제안과 디자인 리딩, 외부 스튜디오 섭외와 제품 촬영 디렉팅, 이미지 합성·보정 검수',
       samsungOwn,
     ],
-    shots: [{ img: ['samsung-sketch', 1365, 1365] }],
+    shots: [{ img: ['samsung-sketch', 1365, 1365] }, { img: ['ativ', 1600, 1015] }],
   },
   {
     ...samsungBase,
@@ -403,11 +425,11 @@ const classicBase = {
 const lost = ['classic', 1540, 1290];
 const R = 'Ensemble De Rosemarié';
 const classic = [
-  ['jiyoung-imagination', '2026.11', '박지영 독주회 - Imagination', ['imagination', 1000, 1414], false, [], 'Violinist Jiyoung Park'],
-  ['rosemarie-les-voyageurs', '2026.05', '앙상블 드 로즈마리 - Les Voyageurs', ['voyageurs', 1600, 2262], false, [], R],
-  ['rosemarie-wild-forest', '2025.06', '앙상블 드 로즈마리 - Wild Forest meets the deep Blue Sea', ['wildforest', 1252, 1781], false, [], R],
-  ['rosemarie-sur-la-musique', '2024.06', '앙상블 드 로즈마리 - Sur la Musique', ['surlamusique', 1246, 1740], false, [], R],
-  ['rosemarie-les-jardins', '2023.06', '앙상블 드 로즈마리 - Les Jardins de Musiques', ['jardins', 1202, 1696], false, [], R],
+  ['jiyoung-imagination', '2026.11', '박지영 독주회 - Imagination', ['imagination', 1000, 1414], false, [['imagination-2', 1600, 2262], ['imagination-3-1', 1600, 752], ['imagination-3-2', 1600, 752]], 'Violinist Jiyoung Park'],
+  ['rosemarie-les-voyageurs', '2026.05', '앙상블 드 로즈마리 - Les Voyageurs', ['voyageurs', 1600, 2262], false, [['voyageurs-2', 1600, 2262], ['voyageurs-3-1', 1600, 752], ['voyageurs-3-2', 1600, 752]], R],
+  ['rosemarie-wild-forest', '2025.06', '앙상블 드 로즈마리 - Wild Forest meets the deep Blue Sea', ['wildforest', 1252, 1781], false, [['wildforest-2', 1600, 2262], ['wildforest-3-1', 1600, 752], ['wildforest-3-2', 1600, 752]], R],
+  ['rosemarie-sur-la-musique', '2024.06', '앙상블 드 로즈마리 - Sur la Musique', ['surlamusique', 1246, 1740], false, [['surlamusique-2', 1600, 2262], ['surlamusique-3-1', 1600, 752], ['surlamusique-3-2', 1600, 752]], R],
+  ['rosemarie-les-jardins', '2023.06', '앙상블 드 로즈마리 - Les Jardins de Musiques', ['jardins', 1202, 1696], false, [['jardins-2', 1600, 2262], ['jardins-3-1', 1600, 752]], R],
   ['kwon-yoan-recital', '2023.01', '권요안 독주회 - 추억, 기억의 조각들', lost, true, [], 'Pianist Yoahn Kwon'],
   ['rosemarie-les-quatre-coeurs', '2022.10', '앙상블 드 로즈마리 - Les Quatre Coeurs', ['quatrecoeurs', 1246, 1755], false, [], R],
   ['rosemarie-le-quatre-de-verts', '2022.06', '앙상블 드 로즈마리 - Le Quatre de Vents', ['quatredeverts', 1252, 1781], false, [], R],
